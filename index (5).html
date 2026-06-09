@@ -1,0 +1,813 @@
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Syndrome de l'intestin irritable — Dossier clinique BTS Diététique</title>
+<meta name="description" content="Dossier pédagogique complet sur le SII : définition, protocole FODMAPs, cas patients, lexique. BTS Diététique.">
+<link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/@tabler/icons-webfont@latest/tabler-icons.min.css">
+<style>
+*{box-sizing:border-box;margin:0;padding:0}
+:root{
+  --blue:#185FA5;--blue-l:#E6F1FB;--blue-m:#B5D4F4;
+  --teal:#0F6E56;--teal-l:#E1F5EE;--teal-m:#9FE1CB;
+  --amber:#854F0B;--amber-l:#FAEEDA;--amber-m:#FAC775;
+  --green:#3B6D11;--green-l:#EAF3DE;--green-m:#C0DD97;
+  --red:#A32D2D;--red-l:#FCEBEB;--red-m:#F7C1C1;
+  --purple:#534AB7;--purple-l:#EEEDFE;
+  --coral:#993C1D;--coral-l:#FAECE7;
+  --gray-bg:#F8F7F4;--gray-border:#E2E0DA;--gray-text:#6B6B6B;
+  --dark:#1A1A1A;--white:#fff;
+  --radius:10px;--radius-sm:6px;
+  --font:'Segoe UI',system-ui,-apple-system,sans-serif;
+}
+html{scroll-behavior:smooth}
+body{font-family:var(--font);background:var(--gray-bg);color:var(--dark);font-size:15px;line-height:1.6}
+
+/* ── HERO ── */
+.hero{background:var(--blue);color:#fff;padding:3rem 2rem 2.5rem;text-align:center}
+.hero-badge{display:inline-flex;align-items:center;gap:6px;background:rgba(255,255,255,.15);border:1px solid rgba(255,255,255,.3);border-radius:20px;padding:5px 16px;font-size:12px;margin-bottom:1.2rem;letter-spacing:.5px}
+.hero h1{font-size:clamp(1.6rem,4vw,2.4rem);font-weight:600;margin-bottom:.6rem;letter-spacing:-.5px}
+.hero p{font-size:.95rem;opacity:.85;max-width:580px;margin:0 auto .3rem}
+.hero-sources{font-size:.78rem;opacity:.6;margin-top:.6rem}
+
+/* ── NAV ── */
+.nav-wrap{position:sticky;top:0;z-index:200;background:#fff;border-bottom:1px solid var(--gray-border);box-shadow:0 1px 6px rgba(0,0,0,.06)}
+.nav{display:flex;flex-wrap:wrap;gap:4px;justify-content:center;padding:.6rem .8rem}
+.nav button{background:none;border:1px solid var(--gray-border);border-radius:20px;padding:5px 14px;font-size:12.5px;cursor:pointer;color:var(--gray-text);transition:all .18s;white-space:nowrap;font-family:var(--font)}
+.nav button:hover{border-color:var(--blue);color:var(--blue)}
+.nav button.active{background:var(--blue);color:#fff;border-color:var(--blue)}
+
+/* ── LAYOUT ── */
+.container{max-width:900px;margin:0 auto;padding:2rem 1.2rem 4rem}
+.section{display:none}.section.active{display:block}
+.sec-title{font-size:1.2rem;font-weight:600;color:var(--blue);border-bottom:2.5px solid var(--blue);padding-bottom:.5rem;margin-bottom:1.2rem;display:flex;align-items:center;gap:8px}
+.sec-num{background:var(--blue);color:#fff;border-radius:50%;width:26px;height:26px;display:inline-flex;align-items:center;justify-content:center;font-size:.75rem;font-weight:700;flex-shrink:0}
+
+/* ── CARDS ── */
+.card{background:#fff;border:1px solid var(--gray-border);border-radius:var(--radius);padding:1.2rem;margin-bottom:1rem}
+.card h3{font-size:.95rem;font-weight:600;margin-bottom:.6rem;display:flex;align-items:center;gap:6px}
+.card p,.card li{font-size:.88rem;color:var(--gray-text);line-height:1.7}
+.card ul{padding-left:1.1rem}.card ul li{margin-bottom:.2rem}
+
+/* ── GRID ── */
+.g2{display:grid;grid-template-columns:repeat(auto-fit,minmax(260px,1fr));gap:1rem;margin-bottom:1rem}
+.g3{display:grid;grid-template-columns:repeat(auto-fit,minmax(200px,1fr));gap:.8rem;margin-bottom:1rem}
+.g4{display:grid;grid-template-columns:repeat(auto-fit,minmax(150px,1fr));gap:.8rem;margin-bottom:1rem}
+
+/* ── STATS ── */
+.stat-box{background:#fff;border:1px solid var(--gray-border);border-radius:var(--radius);padding:1rem;text-align:center}
+.stat-val{font-size:1.6rem;font-weight:700;color:var(--blue);line-height:1.2}
+.stat-lbl{font-size:.72rem;color:var(--gray-text);margin-top:3px}
+
+/* ── ALERTS ── */
+.alert{border-radius:var(--radius-sm);padding:.75rem 1rem;font-size:.85rem;margin-bottom:.8rem;display:flex;gap:10px;align-items:flex-start;line-height:1.5}
+.alert i{flex-shrink:0;font-size:1.1rem;margin-top:1px}
+.alert-info{background:var(--blue-l);color:#0C447C;border:1px solid var(--blue-m)}
+.alert-warn{background:var(--amber-l);color:#633806;border:1px solid var(--amber-m)}
+.alert-danger{background:var(--red-l);color:#791F1F;border:1px solid var(--red-m)}
+.alert-success{background:var(--green-l);color:#27500A;border:1px solid var(--green-m)}
+
+/* ── CHIPS ── */
+.chips{display:flex;flex-wrap:wrap;gap:5px;margin:.4rem 0}
+.chip{display:inline-flex;align-items:center;font-size:.75rem;padding:3px 10px;border-radius:12px;font-weight:600}
+.chip-blue{background:var(--blue-l);color:#0C447C}
+.chip-teal{background:var(--teal-l);color:var(--teal)}
+.chip-amber{background:var(--amber-l);color:var(--amber)}
+.chip-green{background:var(--green-l);color:var(--green)}
+.chip-red{background:var(--red-l);color:var(--red)}
+.chip-purple{background:var(--purple-l);color:var(--purple)}
+.chip-coral{background:var(--coral-l);color:var(--coral)}
+
+/* ── TABLES ── */
+.tbl-wrap{overflow-x:auto;margin-bottom:1rem}
+table{width:100%;border-collapse:collapse;font-size:.84rem}
+th{background:var(--blue);color:#fff;padding:.55rem .8rem;text-align:left;font-weight:600;font-size:.82rem}
+td{padding:.5rem .8rem;border-bottom:1px solid var(--gray-border);color:var(--gray-text);vertical-align:top}
+tr:nth-child(even) td{background:var(--gray-bg)}
+.tbl-teal th{background:var(--teal)}
+.tbl-red th{background:var(--red)}
+
+/* ── PHASE BOXES ── */
+.phases{display:grid;grid-template-columns:repeat(auto-fit,minmax(200px,1fr));gap:.8rem;margin-bottom:1rem}
+.phase{border-radius:var(--radius-sm);padding:1rem;border:1px solid}
+.phase.p1{background:var(--blue-l);border-color:var(--blue-m)}
+.phase.p2{background:var(--amber-l);border-color:var(--amber-m)}
+.phase.p3{background:var(--green-l);border-color:var(--green-m)}
+.phase-title{font-size:.85rem;font-weight:700;margin-bottom:.2rem}
+.p1 .phase-title{color:var(--blue)}
+.p2 .phase-title{color:var(--amber)}
+.p3 .phase-title{color:var(--green)}
+.phase-sub{font-size:.78rem;font-weight:600;margin-bottom:.5rem;opacity:.8}
+.p1 .phase-sub{color:var(--blue)}
+.p2 .phase-sub{color:var(--amber)}
+.p3 .phase-sub{color:var(--green)}
+.phase p{font-size:.82rem;line-height:1.55}
+.p1 p{color:#0C447C}.p2 p{color:#633806}.p3 p{color:#27500A}
+
+/* ── MECA GRID ── */
+.meca-box{border-radius:var(--radius-sm);padding:.85rem;border:1px solid}
+.meca-title{font-size:.85rem;font-weight:700;margin-bottom:.3rem}
+.meca-body{font-size:.8rem;line-height:1.5}
+
+/* ── FOOD GRID ── */
+.food-grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(155px,1fr));gap:.7rem;margin-bottom:.8rem}
+.food-card{border-radius:var(--radius-sm);padding:.8rem;text-align:center;border:1px solid}
+.food-card i{font-size:1.8rem;display:block;margin-bottom:.3rem}
+.food-card strong{font-size:.82rem;font-weight:600;display:block;margin-bottom:.2rem}
+.food-card p{font-size:.72rem;opacity:.8}
+.food-ok{background:var(--green-l);border-color:var(--green-m);color:#27500A}
+.food-ko{background:var(--red-l);border-color:var(--red-m);color:#791F1F}
+.food-mod{background:var(--amber-l);border-color:var(--amber-m);color:#633806}
+
+/* ── CAS PATIENTS ── */
+.cas-card{background:#fff;border:1px solid var(--gray-border);border-left:4px solid var(--blue);border-radius:0 var(--radius) var(--radius) 0;padding:1.4rem;margin-bottom:1.2rem}
+.cas-header{display:flex;align-items:center;gap:12px;margin-bottom:1rem}
+.cas-avatar{width:52px;height:52px;border-radius:50%;display:flex;align-items:center;justify-content:center;font-weight:700;font-size:1.05rem;flex-shrink:0}
+.cas-name{font-size:1rem;font-weight:600;margin-bottom:.2rem}
+.cas-sub{font-size:.82rem;color:var(--gray-text);margin-bottom:.4rem}
+.cas-2col{display:grid;grid-template-columns:1fr 1fr;gap:.8rem;margin-bottom:.8rem}
+@media(max-width:520px){.cas-2col{grid-template-columns:1fr}}
+.mini-box{background:var(--gray-bg);border-radius:var(--radius-sm);padding:.8rem;border:1px solid var(--gray-border)}
+.mini-box h4{font-size:.85rem;font-weight:600;margin-bottom:.4rem}
+.mini-box li{font-size:.82rem;color:var(--gray-text);margin-bottom:.2rem}
+.timeline{border-left:2px solid var(--blue-m);padding-left:1rem;margin:.6rem 0}
+.tl-item{position:relative;margin-bottom:.8rem}
+.tl-item::before{content:'';position:absolute;left:-1.35rem;top:5px;width:10px;height:10px;border-radius:50%;background:var(--blue);border:2px solid #fff;box-shadow:0 0 0 1px var(--blue)}
+.tl-title{font-size:.88rem;font-weight:600;color:var(--blue);margin-bottom:.2rem}
+.tl-body{font-size:.83rem;color:var(--gray-text);line-height:1.55}
+
+/* ── FAQ / IDÉES ── */
+.accordion{border:1px solid var(--gray-border);border-radius:var(--radius-sm);margin-bottom:.5rem;overflow:hidden}
+.acc-head{display:flex;align-items:center;justify-content:space-between;padding:.8rem 1rem;cursor:pointer;background:var(--gray-bg);font-size:.88rem;font-weight:500;transition:background .15s;gap:8px}
+.acc-head:hover{background:#EEECEA}
+.acc-arrow{transition:transform .22s;flex-shrink:0;color:var(--gray-text)}
+.acc-body{display:none;padding:.8rem 1rem;font-size:.86rem;color:var(--gray-text);line-height:1.65;border-top:1px solid var(--gray-border)}
+.acc-body.open{display:block}
+.cat-tag{font-size:.7rem;padding:2px 8px;border-radius:10px;font-weight:700;flex-shrink:0}
+.myth-block{margin-bottom:.8rem}
+.myth-row,.truth-row{display:flex;gap:8px;padding:.65rem .9rem;font-size:.86rem;line-height:1.55;align-items:flex-start}
+.myth-row{background:var(--red-l);border-radius:var(--radius-sm) var(--radius-sm) 0 0;color:#791F1F;font-weight:600}
+.truth-row{background:var(--green-l);border-radius:0 0 var(--radius-sm) var(--radius-sm);color:#27500A}
+.myth-icon,.truth-icon{font-weight:700;font-size:.9rem;flex-shrink:0;margin-top:1px}
+
+/* ── LEXIQUE ── */
+.lex-letter{font-size:1.1rem;font-weight:700;color:var(--blue);margin:.9rem 0 .3rem;padding-bottom:.2rem;border-bottom:2px solid var(--blue-m)}
+.lex-item{display:grid;grid-template-columns:5rem 1fr;gap:.6rem;padding:.45rem 0;border-bottom:1px solid var(--gray-border);font-size:.86rem}
+.lex-item:last-child{border-bottom:none}
+.lex-term{font-weight:600;color:var(--dark)}
+.lex-def{color:var(--gray-text);line-height:1.55}
+@media(max-width:420px){.lex-item{grid-template-columns:1fr;gap:.1rem}}
+
+/* ── RESSOURCES ── */
+.res-card{display:flex;align-items:center;gap:10px;padding:.7rem .9rem;background:#fff;border:1px solid var(--gray-border);border-radius:var(--radius-sm);margin-bottom:.4rem;text-decoration:none;color:var(--dark);transition:border-color .15s,box-shadow .15s}
+.res-card:hover{border-color:var(--blue);box-shadow:0 2px 8px rgba(24,95,165,.1)}
+.res-icon{width:34px;height:34px;border-radius:var(--radius-sm);display:flex;align-items:center;justify-content:center;flex-shrink:0}
+.res-name{font-size:.88rem;font-weight:500}
+.res-type{font-size:.76rem;color:var(--gray-text)}
+
+/* ── POINTS CLÉS ── */
+.key-item{display:flex;gap:12px;padding:.7rem 0;border-bottom:1px solid var(--gray-border);align-items:flex-start}
+.key-item:last-child{border-bottom:none}
+.key-num{width:28px;height:28px;border-radius:50%;background:var(--blue);color:#fff;display:flex;align-items:center;justify-content:center;font-size:.75rem;font-weight:700;flex-shrink:0;margin-top:1px}
+.key-title{font-size:.9rem;font-weight:600;margin-bottom:.1rem}
+.key-body{font-size:.84rem;color:var(--gray-text)}
+.alarm-grid{display:grid;grid-template-columns:1fr 1fr;gap:.4rem;margin-top:.6rem}
+@media(max-width:500px){.alarm-grid{grid-template-columns:1fr}}
+.alarm-item{display:flex;align-items:center;gap:6px;background:var(--red-l);border:1px solid var(--red-m);border-radius:var(--radius-sm);padding:.5rem .7rem;font-size:.83rem;color:#791F1F;font-weight:500}
+
+/* ── FOOTER ── */
+footer{text-align:center;padding:2rem 1rem;font-size:.78rem;color:var(--gray-text);border-top:1px solid var(--gray-border);background:#fff;margin-top:2rem}
+
+/* ── FILTER BAR ── */
+.filter-bar{display:flex;flex-wrap:wrap;gap:5px;margin-bottom:1rem}
+.filter-btn{background:none;border:1px solid var(--gray-border);border-radius:16px;padding:4px 12px;font-size:.8rem;cursor:pointer;color:var(--gray-text);font-family:var(--font);transition:all .15s}
+.filter-btn:hover{border-color:var(--blue);color:var(--blue)}
+.filter-btn.active{background:var(--blue);color:#fff;border-color:var(--blue)}
+.hidden{display:none!important}
+
+/* ── MOBILE ── */
+@media(max-width:600px){
+  .hero{padding:2rem 1rem 1.8rem}
+  .container{padding:1.2rem .8rem 3rem}
+  .cas-card{padding:1rem}
+  .g4{grid-template-columns:1fr 1fr}
+}
+</style>
+</head>
+<body>
+
+<div class="hero">
+  <div class="hero-badge"><i class="ti ti-clipboard-heart"></i>&nbsp;Dossier clinique · BTS Diététique</div>
+  <h1>Syndrome de l'intestin irritable</h1>
+  <p>Dossier pédagogique complet — définition, physiopathologie, protocoles FODMAPs, cas patients & lexique</p>
+  <p class="hero-sources">Sources : HAS · SNFGE · Monash University · Rome IV (2016)</p>
+</div>
+
+<div class="nav-wrap">
+  <nav class="nav" id="nav">
+    <button class="active" onclick="showTab('definition',this)"><i class="ti ti-info-circle"></i> Définition</button>
+    <button onclick="showTab('consequences',this)"><i class="ti ti-activity"></i> Conséquences</button>
+    <button onclick="showTab('alimentation',this)"><i class="ti ti-salad"></i> Conseils alim.</button>
+    <button onclick="showTab('aliments',this)"><i class="ti ti-apple"></i> Aliments</button>
+    <button onclick="showTab('cas',this)"><i class="ti ti-users"></i> Cas patients</button>
+    <button onclick="showTab('points',this)"><i class="ti ti-star"></i> Points clés</button>
+    <button onclick="showTab('ressources',this)"><i class="ti ti-building-hospital"></i> Ressources</button>
+    <button onclick="showTab('faq',this)"><i class="ti ti-help"></i> FAQ</button>
+    <button onclick="showTab('idees',this)"><i class="ti ti-bulb"></i> Idées reçues</button>
+    <button onclick="showTab('lexique',this)"><i class="ti ti-book"></i> Lexique</button>
+  </nav>
+</div>
+
+<div class="container">
+
+<!-- ════════ DÉFINITION ════════ -->
+<div id="definition" class="section active">
+  <div class="sec-title"><span class="sec-num">01</span> Définition & physiopathologie</div>
+
+  <div class="g4">
+    <div class="stat-box"><div class="stat-val">10–15%</div><div class="stat-lbl">de la population mondiale</div></div>
+    <div class="stat-box"><div class="stat-val">2 : 1</div><div class="stat-lbl">femmes vs hommes</div></div>
+    <div class="stat-box"><div class="stat-val">20–45</div><div class="stat-lbl">âge de début (ans)</div></div>
+    <div class="stat-box"><div class="stat-val">Chronique</div><div class="stat-lbl">évolution par poussées</div></div>
+  </div>
+
+  <div class="card">
+    <h3><i class="ti ti-microscope" style="color:var(--blue)"></i> Définition médicale</h3>
+    <p>Le <strong>syndrome de l'intestin irritable</strong> (SII), aussi appelé <strong>colopathie fonctionnelle</strong>, est un trouble fonctionnel intestinal chronique caractérisé par des douleurs abdominales récurrentes associées à des modifications du transit, <strong>sans lésion organique identifiable</strong>. Contrairement aux MICI, aucune anomalie n'est visible à l'endoscopie ou à la biopsie.</p>
+  </div>
+
+  <div class="alert alert-info"><i class="ti ti-alert-circle"></i><span><strong>Diagnostic d'exclusion</strong> — éliminer MICI, maladie cœliaque (sérologie + biopsie), cancer colorectal (si >50 ans ou signes d'alarme) et infection intestinale avant de confirmer le SII.</span></div>
+
+  <div class="g2">
+    <div class="card">
+      <h3><i class="ti ti-clipboard-check" style="color:var(--blue)"></i> Critères Rome IV (2016)</h3>
+      <p style="margin-bottom:.5rem">Douleurs abdominales <strong>≥ 1 jour/semaine</strong> sur les 3 derniers mois, associées à ≥ 2 :</p>
+      <ul>
+        <li>Lien avec la défécation (amélioration ou aggravation)</li>
+        <li>Modification de la fréquence des selles</li>
+        <li>Modification de la consistance (échelle de Bristol 1–7)</li>
+      </ul>
+    </div>
+    <div class="card">
+      <h3><i class="ti ti-git-branch" style="color:var(--blue)"></i> Sous-types</h3>
+      <ul>
+        <li><strong style="color:var(--blue)">SII-C</strong> — Constipation dominante (Bristol 1–2 >25 %)</li>
+        <li><strong style="color:var(--blue)">SII-D</strong> — Diarrhée dominante (Bristol 6–7 >25 %)</li>
+        <li><strong style="color:var(--blue)">SII-M</strong> — Mixte, alternance imprévisible</li>
+        <li><strong style="color:var(--blue)">SII-U</strong> — Non classifié</li>
+      </ul>
+    </div>
+  </div>
+
+  <div class="card">
+    <h3><i class="ti ti-brain" style="color:var(--blue)"></i> Mécanismes physiopathologiques</h3>
+    <div class="g3" style="margin-top:.6rem">
+      <div class="meca-box" style="background:var(--blue-l);border-color:var(--blue-m)"><div class="meca-title" style="color:var(--blue)">Hypersensibilité viscérale</div><div class="meca-body" style="color:#0C447C">Seuil de douleur abaissé. Stimulations normales perçues comme douloureuses.</div></div>
+      <div class="meca-box" style="background:var(--purple-l);border-color:#AFA9EC"><div class="meca-title" style="color:var(--purple)">Axe cerveau-intestin</div><div class="meca-body" style="color:#3C3489">Communication bidirectionnelle via le nerf vague. Stress → spasmes.</div></div>
+      <div class="meca-box" style="background:var(--amber-l);border-color:var(--amber-m)"><div class="meca-title" style="color:var(--amber)">Dysbiose intestinale</div><div class="meca-body" style="color:#633806">Déséquilibre du microbiote — ↓ diversité bactérienne bénéfique.</div></div>
+      <div class="meca-box" style="background:var(--coral-l);border-color:#F0997B"><div class="meca-title" style="color:var(--coral)">Perméabilité intestinale ↑</div><div class="meca-body" style="color:#712B13">Passage de molécules pro-inflammatoires — zonuline élevée.</div></div>
+      <div class="meca-box" style="background:var(--green-l);border-color:var(--green-m)"><div class="meca-title" style="color:var(--green)">Inflammation de bas grade</div><div class="meca-body" style="color:#27500A">Non visible à la biopsie standard mais mesurable par biomarqueurs.</div></div>
+      <div class="meca-box" style="background:var(--red-l);border-color:var(--red-m)"><div class="meca-title" style="color:var(--red)">Post-infectieux (SII-PI)</div><div class="meca-body" style="color:#791F1F">Après gastro-entérite aiguë. Représente 6–17 % des cas.</div></div>
+    </div>
+  </div>
+</div>
+
+<!-- ════════ CONSÉQUENCES ════════ -->
+<div id="consequences" class="section">
+  <div class="sec-title"><span class="sec-num">02</span> Conséquences & impact</div>
+  <div class="alert alert-info"><i class="ti ti-info-circle"></i><span>Le SII est bénin sur le plan organique mais son retentissement sur la qualité de vie peut être majeur, comparable à des maladies organiques sévères.</span></div>
+  <div class="g2">
+    <div class="card">
+      <h3><i class="ti ti-mood-sad" style="color:var(--red)"></i> Symptômes digestifs</h3>
+      <ul>
+        <li>Douleurs et crampes abdominales</li>
+        <li>Ballonnements, météorisme abdominal</li>
+        <li>Diarrhée et/ou constipation</li>
+        <li>Selles fragmentées, en ruban ou liquides</li>
+        <li>Ténesme (besoin urgent et impérieux)</li>
+        <li>Mucus dans les selles (sans sang)</li>
+        <li>Flatulences excessives, éructations</li>
+        <li>Nausées, satiété précoce</li>
+      </ul>
+    </div>
+    <div class="card">
+      <h3><i class="ti ti-brain" style="color:var(--purple)"></i> Symptômes extra-digestifs</h3>
+      <ul>
+        <li>Fatigue chronique inexpliquée</li>
+        <li>Céphalées de tension récurrentes</li>
+        <li>Douleurs musculo-squelettiques</li>
+        <li>Troubles du sommeil</li>
+        <li>Anxiété, irritabilité</li>
+        <li>Fibromyalgie (30–65 % des cas)</li>
+        <li>Troubles urinaires fonctionnels</li>
+        <li>Dysménorrhée aggravée</li>
+      </ul>
+    </div>
+  </div>
+  <div class="g4">
+    <div class="stat-box" style="background:var(--blue-l)"><div class="stat-val" style="color:var(--blue)">73%</div><div class="stat-lbl">modifient leur alimentation sans encadrement</div></div>
+    <div class="stat-box" style="background:var(--amber-l)"><div class="stat-val" style="color:var(--amber)">40%</div><div class="stat-lbl">anxiété ou dépression associée</div></div>
+    <div class="stat-box" style="background:var(--red-l)"><div class="stat-val" style="color:var(--red)">50%</div><div class="stat-lbl">absences répétées au travail</div></div>
+    <div class="stat-box" style="background:var(--green-l)"><div class="stat-val" style="color:var(--green)">25–50%</div><div class="stat-lbl">des consultations en gastro-entérologie</div></div>
+  </div>
+  <div class="alert alert-warn"><i class="ti ti-alert-triangle"></i><span><strong>Risques nutritionnels</strong> — carences en calcium, fer, vitamines B9/B12, fibres liées aux régimes d'exclusion non encadrés. Risque d'orthorexie.</span></div>
+</div>
+
+<!-- ════════ ALIMENTATION ════════ -->
+<div id="alimentation" class="section">
+  <div class="sec-title"><span class="sec-num">03</span> Prise en charge nutritionnelle</div>
+  <div class="alert alert-info"><i class="ti ti-info-circle"></i><span>La prise en charge suit une hiérarchie stricte : d'abord les conseils généraux, puis si insuffisants, le régime pauvre en FODMAPs encadré par un diététicien.</span></div>
+
+  <div class="card">
+    <h3><i class="ti ti-clock" style="color:var(--blue)"></i> Étape 1 — Règles hygiéno-diététiques (toujours en 1re intention)</h3>
+    <p style="margin-bottom:.6rem;font-size:.85rem">Ces mesures suffisent à améliorer les symptômes chez <strong>30 à 50 %</strong> des patients.</p>
+    <div class="g2">
+      <div>
+        <p style="font-size:.85rem;font-weight:600;margin-bottom:.3rem">Comportement alimentaire</p>
+        <ul>
+          <li>Manger lentement, bien mâcher (≥ 20 min/repas)</li>
+          <li>Repas réguliers, éviter le saut de repas</li>
+          <li>Ne pas avaler d'air (pailles, chewing-gum)</li>
+          <li>Éviter les repas trop copieux — fractionner</li>
+          <li>Manger assis, dans le calme, sans écrans</li>
+          <li>Tenir un journal alimentaire quotidien</li>
+        </ul>
+      </div>
+      <div>
+        <p style="font-size:.85rem;font-weight:600;margin-bottom:.3rem">Hydratation & mode de vie</p>
+        <ul>
+          <li>Eau plate : 1,5 à 2 L/jour minimum</li>
+          <li>Limiter boissons gazeuses, sodas, alcool</li>
+          <li>Réduire la caféine (café, thé fort)</li>
+          <li>Activité physique régulière : 30 min/jour</li>
+          <li>Gestion du stress : TCC, cohérence cardiaque</li>
+          <li>Sommeil régulier (axe cerveau-intestin)</li>
+        </ul>
+      </div>
+    </div>
+  </div>
+
+  <div class="card">
+    <h3><i class="ti ti-list-check" style="color:var(--teal)"></i> Étape 2 — Régime pauvre en FODMAPs</h3>
+    <p style="font-size:.85rem;margin-bottom:.7rem">Développé à l'Université Monash (Australie) — efficace chez <strong>50 à 80 %</strong> des patients — à suivre avec un diététicien formé.</p>
+    <div class="phases">
+      <div class="phase p1">
+        <div class="phase-title">Phase 1 · 2–6 semaines</div>
+        <div class="phase-sub">Élimination stricte</div>
+        <p>Suppression de TOUS les FODMAPs. Évaluation de la réponse symptomatique. Si pas d'amélioration à 6 semaines → régime non indiqué.</p>
+      </div>
+      <div class="phase p2">
+        <div class="phase-title">Phase 2 · 6–8 semaines</div>
+        <div class="phase-sub">Réintroduction progressive</div>
+        <p>Un FODMAP à la fois, toutes les 3 jours. Doses croissantes. Identification des seuils de tolérance individuels.</p>
+      </div>
+      <div class="phase p3">
+        <div class="phase-title">Phase 3 · à vie</div>
+        <div class="phase-sub">Personnalisation</div>
+        <p>Seuls les FODMAPs mal tolérés restent évités. Alimentation aussi large et variée que possible.</p>
+      </div>
+    </div>
+  </div>
+
+  <div class="card">
+    <h3><i class="ti ti-topology-ring-3" style="color:var(--purple)"></i> Acronyme FODMAPs</h3>
+    <div class="tbl-wrap">
+      <table>
+        <thead><tr><th>Lettre</th><th>Signification</th><th>Mécanisme</th><th>Sources principales</th></tr></thead>
+        <tbody>
+          <tr><td><strong>F</strong></td><td>Fermentable</td><td>Fermentation bactérienne → gaz</td><td>Tous les suivants</td></tr>
+          <tr><td><strong>O</strong></td><td>Oligosaccharides</td><td>Non digérés dans l'intestin grêle</td><td>Fructanes : blé, oignon, ail · GOS : légumineuses</td></tr>
+          <tr><td><strong>D</strong></td><td>Disaccharides</td><td>Déficit en lactase → fermentation</td><td>Lactose : lait, yaourt, fromage frais</td></tr>
+          <tr><td><strong>M</strong></td><td>Monosaccharides</td><td>Excès fructose / glucose</td><td>Pomme, miel, mangue, sirop agave</td></tr>
+          <tr><td><strong>A</strong></td><td>And (et)</td><td>—</td><td>—</td></tr>
+          <tr><td><strong>P</strong></td><td>Polyols</td><td>Absorption partielle → osmose</td><td>Sorbitol, mannitol, xylitol, E420/E421</td></tr>
+        </tbody>
+      </table>
+    </div>
+  </div>
+</div>
+
+<!-- ════════ ALIMENTS ════════ -->
+<div id="aliments" class="section">
+  <div class="sec-title"><span class="sec-num">04</span> Guide pratique des aliments</div>
+  <div class="alert alert-warn"><i class="ti ti-alert-triangle"></i><span>Classification pour la phase 1 (élimination). La phase 2 permet de personnaliser le régime selon les tolérances individuelles.</span></div>
+
+  <div class="card">
+    <h3 style="color:var(--red)"><i class="ti ti-x"></i> À éviter — FODMAPs élevés</h3>
+    <div class="food-grid">
+      <div class="food-card food-ko"><i class="ti ti-bread"></i><strong>Blé, seigle, orge</strong><p>Pain, pâtes, couscous, biscuits</p></div>
+      <div class="food-card food-ko"><i class="ti ti-plant"></i><strong>Oignon, ail, poireau</strong><p>Même cuits — fructanes ++</p></div>
+      <div class="food-card food-ko"><i class="ti ti-apple"></i><strong>Pomme, poire, cerise</strong><p>Fructose / polyols en excès</p></div>
+      <div class="food-card food-ko"><i class="ti ti-droplet"></i><strong>Lait de vache</strong><p>Lactose — fromage frais, crème</p></div>
+      <div class="food-card food-ko"><i class="ti ti-bean"></i><strong>Légumineuses</strong><p>Lentilles, pois chiches (GOS)</p></div>
+      <div class="food-card food-ko"><i class="ti ti-candy"></i><strong>Miel, sirop agave</strong><p>Fructose libre en excès</p></div>
+      <div class="food-card food-ko"><i class="ti ti-leaf"></i><strong>Chou-fleur, brocoli cru</strong><p>Ballonnements importants</p></div>
+      <div class="food-card food-ko"><i class="ti ti-circle-x"></i><strong>Édulcorants polyols</strong><p>Sorbitol E420, xylitol, mannitol</p></div>
+    </div>
+  </div>
+
+  <div class="card">
+    <h3 style="color:var(--amber)"><i class="ti ti-adjustments"></i> À modérer</h3>
+    <div class="food-grid">
+      <div class="food-card food-mod"><i class="ti ti-coffee"></i><strong>Café, thé fort</strong><p>Max 1–2 tasses/jour</p></div>
+      <div class="food-card food-mod"><i class="ti ti-wine"></i><strong>Alcool</strong><p>Vin rouge pur, petite quantité</p></div>
+      <div class="food-card food-mod"><i class="ti ti-grain"></i><strong>Avoine</strong><p>½ tasse/portion</p></div>
+      <div class="food-card food-mod"><i class="ti ti-salad"></i><strong>Asperges, fenouil</strong><p>Petites portions</p></div>
+      <div class="food-card food-mod"><i class="ti ti-cheese"></i><strong>Yaourt nature</strong><p>Lactose réduit par fermentation</p></div>
+      <div class="food-card food-mod"><i class="ti ti-avocado"></i><strong>Avocat</strong><p>¼ portion max</p></div>
+    </div>
+  </div>
+
+  <div class="card">
+    <h3 style="color:var(--green)"><i class="ti ti-check"></i> Bien tolérés — FODMAPs faibles</h3>
+    <div class="food-grid">
+      <div class="food-card food-ok"><i class="ti ti-plant-2"></i><strong>Riz, quinoa, millet</strong><p>Céréales de référence</p></div>
+      <div class="food-card food-ok"><i class="ti ti-meat"></i><strong>Viandes & poissons</strong><p>Non marinés, sans sauce</p></div>
+      <div class="food-card food-ok"><i class="ti ti-egg"></i><strong>Œufs</strong><p>Très bien tolérés</p></div>
+      <div class="food-card food-ok"><i class="ti ti-apple"></i><strong>Banane, fraise, orange</strong><p>Kiwi, raisin, ananas</p></div>
+      <div class="food-card food-ok"><i class="ti ti-carrot"></i><strong>Carotte, courgette</strong><p>Épinards, tomate, poivron</p></div>
+      <div class="food-card food-ok"><i class="ti ti-droplet-half-filled"></i><strong>Lait sans lactose</strong><p>Lait de riz, d'amande</p></div>
+      <div class="food-card food-ok"><i class="ti ti-bread"></i><strong>Pain au levain</strong><p>Fermentation ↓ fructanes</p></div>
+      <div class="food-card food-ok"><i class="ti ti-cheese"></i><strong>Fromages à pâte dure</strong><p>Parmesan, cheddar, emmental</p></div>
+    </div>
+  </div>
+
+  <div class="card">
+    <h3><i class="ti ti-replace" style="color:var(--blue)"></i> Substitutions pratiques</h3>
+    <div class="tbl-wrap">
+      <table class="tbl-teal">
+        <thead><tr><th>À éviter</th><th>Alternative</th><th>Astuce</th></tr></thead>
+        <tbody>
+          <tr><td>Pain de blé classique</td><td>Pain au levain, pain de riz</td><td>Vrai levain ≠ levure industrielle</td></tr>
+          <tr><td>Oignon, ail</td><td>Huile infusée ail, ciboulette</td><td>FODMAPs de l'ail ne passent pas dans l'huile chaude</td></tr>
+          <tr><td>Lait de vache</td><td>Lait sans lactose, lait de riz</td><td>Vérifier l'absence de carraghénanes</td></tr>
+          <tr><td>Pomme, poire</td><td>Orange, kiwi, fraise, banane</td><td>Banane très mûre → légèrement plus de fructose</td></tr>
+          <tr><td>Miel</td><td>Sirop d'érable, sucre blanc</td><td>Saccharose = glucose + fructose en proportion égale</td></tr>
+          <tr><td>Légumineuses</td><td>Tofu ferme, tempeh, lentilles rincées</td><td>Rincer en conserve réduit les GOS de 40 %</td></tr>
+        </tbody>
+      </table>
+    </div>
+  </div>
+</div>
+
+<!-- ════════ CAS PATIENTS ════════ -->
+<div id="cas" class="section">
+  <div class="sec-title"><span class="sec-num">05</span> Cas patients — protocoles détaillés</div>
+  <div class="alert alert-info"><i class="ti ti-info-circle"></i><span>3 cas représentatifs des profils les plus fréquents. Chaque protocole est individualisé selon le sous-type, le mode de vie et les contraintes du patient.</span></div>
+
+  <!-- CAS 1 -->
+  <div class="cas-card" style="border-left-color:var(--blue)">
+    <div class="cas-header">
+      <div class="cas-avatar" style="background:var(--blue-l);color:var(--blue)">SC</div>
+      <div>
+        <div class="cas-name">Sophie, 28 ans — Étudiante</div>
+        <div class="cas-sub">SII-D (diarrhée dominante) · Stress élevé · Vie étudiante</div>
+        <div class="chips"><span class="chip chip-blue">SII-D</span><span class="chip chip-purple">Anxiété</span><span class="chip chip-amber">Post-infectieux</span></div>
+      </div>
+    </div>
+    <div class="cas-2col">
+      <div class="mini-box"><h4>Bilan initial</h4><ul>
+        <li>6–8 selles/jour (Bristol 6–7) avec urgences</li>
+        <li>Café × 3/j, sandwichs blé, sodas</li>
+        <li>IMC 20 · pas de carence</li>
+        <li>Score IBS-SSS : 320/500 (sévère)</li>
+      </ul></div>
+      <div class="mini-box"><h4>Objectifs</h4><ul>
+        <li>&lt;3 selles/jour, consistance améliorée</li>
+        <li>Supprimer les urgences défécatoires</li>
+        <li>Poids stable · budget étudiant</li>
+      </ul></div>
+    </div>
+    <div class="timeline">
+      <div class="tl-item"><div class="tl-title">Semaines 1–2 · Mesures de base</div><div class="tl-body">Café → 1 tasse/j (pas à jeun), sodas → eau plate, sandwichs blé → pain au levain ou riz. Arrêt chewing-gums et édulcorants. Journal alimentaire.</div></div>
+      <div class="tl-item"><div class="tl-title">Semaines 3–6 · Élimination FODMAPs complète</div><div class="tl-body">Suppression oignon, ail, blé, lait entier, pommes, miel. Menu type : flocons riz + lait sans lactose + banane (matin), poulet + riz + courgette (midi), saumon + quinoa + épinards (soir).</div></div>
+      <div class="tl-item"><div class="tl-title">Semaines 7–14 · Réintroduction groupe par groupe</div><div class="tl-body">Ordre : lactose → fructose → fructanes blé → fructanes oignon → GOS → polyols. Résultat : lactose OK petite quantité · fructanes oignon → urgences immédiates · polyols → bien tolérés.</div></div>
+      <div class="tl-item"><div class="tl-title">Semaine 15+ · Régime personnalisé</div><div class="tl-body">Seuls oignon et ail évités. Alternatives : huile infusée, ciboulette. Alimentation normalisée.</div></div>
+    </div>
+    <div class="alert alert-success" style="margin-top:.8rem"><i class="ti ti-check"></i><span><strong>Résultat à 3 mois :</strong> 2 selles/jour (Bristol 4), urgences disparues. Score IBS-SSS : 140/500 (−56 %).</span></div>
+  </div>
+
+  <!-- CAS 2 -->
+  <div class="cas-card" style="border-left-color:var(--teal)">
+    <div class="cas-header">
+      <div class="cas-avatar" style="background:var(--teal-l);color:var(--teal)">MM</div>
+      <div>
+        <div class="cas-name">Marc, 42 ans — Cadre sédentaire</div>
+        <div class="cas-sub">SII-M (mixte) · IMC 27 · Repas d'affaires, déplacements</div>
+        <div class="chips"><span class="chip chip-teal">SII-M</span><span class="chip chip-amber">Sédentaire</span><span class="chip chip-blue">Restaurant ++</span></div>
+      </div>
+    </div>
+    <div class="cas-2col">
+      <div class="mini-box"><h4>Bilan initial</h4><ul>
+        <li>Alternance constipation / diarrhée hebdo</li>
+        <li>Ballonnements importants en soirée</li>
+        <li>Alcool 3×/sem · carence magnésium</li>
+        <li>Score IBS-SSS : 280/500</li>
+      </ul></div>
+      <div class="mini-box"><h4>Objectifs</h4><ul>
+        <li>Transit régulier (1 selle/jour)</li>
+        <li>Réduire ballonnements vespéraux</li>
+        <li>Perte de 3–4 kg · stratégie restaurant</li>
+      </ul></div>
+    </div>
+    <div class="timeline">
+      <div class="tl-item"><div class="tl-title">Semaines 1–2 · Journal alimentaire avec photos</div><div class="tl-body">Aliments fréquents : pain blanc × 2/j, bières × 3/sem, pommes en collation, sauces oignon. Marche 20 min midi introduite.</div></div>
+      <div class="tl-item"><div class="tl-title">Semaines 3–7 · Élimination ciblée pour cadre en déplacement</div><div class="tl-body">Pain blanc → levain ou riz au restaurant. Bière → vin rouge ou eau. Sauces à part. Magnésium : amandes + eaux riches (Hépar).</div></div>
+      <div class="tl-item"><div class="tl-title">Semaines 8–14 · Réintroduction avec grille hebdomadaire</div><div class="tl-body">Résultat : lactose OK &lt;150 mL · fructanes blé → ballonnements à 2 tranches · GOS → très mal tolérés · polyols → OK.</div></div>
+      <div class="tl-item"><div class="tl-title">Semaine 15+ · Maintenance</div><div class="tl-body">Éviction : légumineuses, pain blanc >1 tranche/j, alcool >1 verre sec. Grille de poche restaurant imprimée.</div></div>
+    </div>
+    <div class="alert alert-success" style="margin-top:.8rem"><i class="ti ti-check"></i><span><strong>Résultat à 3 mois :</strong> Transit régulier (1 selle/j), ballonnements quasi-disparus. Perte de 2,5 kg.</span></div>
+  </div>
+
+  <!-- CAS 3 -->
+  <div class="cas-card" style="border-left-color:var(--purple)">
+    <div class="cas-header">
+      <div class="cas-avatar" style="background:var(--purple-l);color:var(--purple)">LA</div>
+      <div>
+        <div class="cas-name">Lucie, 55 ans — Retraitée, ménopause</div>
+        <div class="cas-sub">SII-C (constipation dominante) · Fibromyalgie · Végétarienne</div>
+        <div class="chips"><span class="chip chip-purple">SII-C</span><span class="chip chip-coral">Fibromyalgie</span><span class="chip chip-green">Végétarienne</span><span class="chip chip-amber">Périménopause</span></div>
+      </div>
+    </div>
+    <div class="alert alert-warn" style="margin-bottom:.8rem"><i class="ti ti-alert-triangle"></i><span>Cas complexe : végétarienne + SII-C → les légumineuses (GOS) sont la principale source protéique. Risque de carence protéique si élimination non compensée.</span></div>
+    <div class="cas-2col">
+      <div class="mini-box"><h4>Bilan initial</h4><ul>
+        <li>1 selle tous les 3–4 jours (Bristol 1–2)</li>
+        <li>Légumineuses quotidiennes</li>
+        <li>Ferritine 32 µg/L · carence B12</li>
+        <li>Score IBS-SSS : 240/500</li>
+      </ul></div>
+      <div class="mini-box"><h4>Objectifs</h4><ul>
+        <li>1 selle/jour (Bristol 3–4)</li>
+        <li>Maintenir l'apport protéique végétarien</li>
+        <li>Corriger carences fer + B12</li>
+      </ul></div>
+    </div>
+    <div class="timeline">
+      <div class="tl-item"><div class="tl-title">Semaines 1–2 · Bilan protéique avant exclusion</div><div class="tl-body">Apport calculé : 55 g/j (insuffisant). Alternatives : tofu ferme, tempeh, œufs. Prescription B12 + fer végétal (spiruline + vitamine C).</div></div>
+      <div class="tl-item"><div class="tl-title">Semaines 3–7 · Élimination + remplacement protéique</div><div class="tl-body">Menu : flocons avoine + lait amande + banane + chia (matin), tofu + riz + poivron (midi), quinoa + épinards + œufs (soir). Psyllium blond progressif avec 2 verres d'eau.</div></div>
+      <div class="tl-item"><div class="tl-title">Semaines 8–14 · Réintroduction — priorité aux GOS</div><div class="tl-body">Lentilles rincées (100g) → légères flatulences tolérables · pois chiches → ballonnements importants · haricots → insupportables. Lentilles maintenues 2×/semaine max.</div></div>
+      <div class="tl-item"><div class="tl-title">Semaine 15+ · Régime végétarien personnalisé</div><div class="tl-body">Protéines : tofu + tempeh + œufs + lentilles rincées (2×/sem) + parmesan. Psyllium quotidien + graines lin broyées. Ferritine à 3 mois : 48 µg/L.</div></div>
+    </div>
+    <div class="alert alert-success" style="margin-top:.8rem"><i class="ti ti-check"></i><span><strong>Résultat à 3 mois :</strong> 1 selle/jour (Bristol 3), ballonnements ÷ 3. Apport protéique : 62 g/j. Score IBS-SSS : 145/500.</span></div>
+  </div>
+</div>
+
+<!-- ════════ POINTS CLÉS ════════ -->
+<div id="points" class="section">
+  <div class="sec-title"><span class="sec-num">06</span> Points clés & signaux d'alarme</div>
+  <div class="card">
+    <h3><i class="ti ti-check-circle" style="color:var(--green)"></i> Points clés essentiels</h3>
+    <div id="key-list"></div>
+  </div>
+  <div class="card">
+    <h3><i class="ti ti-alert-triangle" style="color:var(--red)"></i> Signaux d'alarme — drapeaux rouges</h3>
+    <div class="alert alert-danger"><i class="ti ti-urgent"></i><span>Ces signes excluent formellement le diagnostic de SII simple — consultation médicale urgente obligatoire.</span></div>
+    <div class="alarm-grid">
+      <div class="alarm-item"><i class="ti ti-point-filled"></i>Sang dans les selles</div>
+      <div class="alarm-item"><i class="ti ti-point-filled"></i>Début après 50 ans</div>
+      <div class="alarm-item"><i class="ti ti-point-filled"></i>Perte de poids >5 kg/3 mois</div>
+      <div class="alarm-item"><i class="ti ti-point-filled"></i>ATCD familiaux cancer colorectal</div>
+      <div class="alarm-item"><i class="ti ti-point-filled"></i>Fièvre persistante</div>
+      <div class="alarm-item"><i class="ti ti-point-filled"></i>Anémie ferriprive inexpliquée</div>
+      <div class="alarm-item"><i class="ti ti-point-filled"></i>Douleurs nocturnes</div>
+      <div class="alarm-item"><i class="ti ti-point-filled"></i>Diarrhée sévère >3 semaines</div>
+    </div>
+  </div>
+</div>
+
+<!-- ════════ RESSOURCES ════════ -->
+<div id="ressources" class="section">
+  <div class="sec-title"><span class="sec-num">07</span> Ressources & références</div>
+  <div class="g2">
+    <div>
+      <h3 style="font-size:.9rem;margin-bottom:.7rem;color:var(--gray-text);font-weight:600">Associations & patients</h3>
+      <a class="res-card" href="https://www.apsii.fr" target="_blank"><div class="res-icon" style="background:var(--blue-l)"><i class="ti ti-heart" style="color:var(--blue)"></i></div><div><div class="res-name">APSII — Association des Patients SII</div><div class="res-type">Forum, témoignages, ressources · apsii.fr</div></div></a>
+      <a class="res-card" href="https://www.afa.asso.fr" target="_blank"><div class="res-icon" style="background:var(--teal-l)"><i class="ti ti-heart" style="color:var(--teal)"></i></div><div><div class="res-name">AFA — Association François Aupetit</div><div class="res-type">MICI & SII · afa.asso.fr</div></div></a>
+      <a class="res-card" href="https://www.monashfodmap.com" target="_blank"><div class="res-icon" style="background:var(--green-l)"><i class="ti ti-device-mobile" style="color:var(--green)"></i></div><div><div class="res-name">Monash University FODMAP</div><div class="res-type">App officielle + base de données · monashfodmap.com</div></div></a>
+      <a class="res-card" href="https://www.fodmapeveryday.com" target="_blank"><div class="res-icon" style="background:var(--amber-l)"><i class="ti ti-chef-hat" style="color:var(--amber)"></i></div><div><div class="res-name">FODMAP Everyday</div><div class="res-type">Recettes & guides pratiques</div></div></a>
+    </div>
+    <div>
+      <h3 style="font-size:.9rem;margin-bottom:.7rem;color:var(--gray-text);font-weight:600">Références médicales & formation</h3>
+      <a class="res-card" href="https://www.has-sante.fr" target="_blank"><div class="res-icon" style="background:var(--blue-l)"><i class="ti ti-building" style="color:var(--blue)"></i></div><div><div class="res-name">HAS — Recommandations SII</div><div class="res-type">Institutionnel · has-sante.fr</div></div></a>
+      <a class="res-card" href="https://www.snfge.org" target="_blank"><div class="res-icon" style="background:var(--purple-l)"><i class="ti ti-stethoscope" style="color:var(--purple)"></i></div><div><div class="res-name">SNFGE</div><div class="res-type">Gastro-entérologie française · snfge.org</div></div></a>
+      <a class="res-card" href="https://theromefoundation.org" target="_blank"><div class="res-icon" style="background:var(--coral-l)"><i class="ti ti-report-medical" style="color:var(--coral)"></i></div><div><div class="res-name">Rome Foundation — Critères Rome IV</div><div class="res-type">Scientifique · theromefoundation.org</div></div></a>
+      <a class="res-card" href="https://www.ameli.fr" target="_blank"><div class="res-icon" style="background:var(--green-l)"><i class="ti ti-users" style="color:var(--green)"></i></div><div><div class="res-name">Ameli.fr — Fiche patient SII</div><div class="res-type">Grand public · ameli.fr</div></div></a>
+    </div>
+  </div>
+</div>
+
+<!-- ════════ FAQ ════════ -->
+<div id="faq" class="section">
+  <div class="sec-title"><span class="sec-num">08</span> Questions fréquentes des patients</div>
+  <div class="filter-bar" id="faq-filters">
+    <button class="filter-btn active" onclick="filterItems('faq','all',this)">Toutes</button>
+    <button class="filter-btn" onclick="filterItems('faq','diagnostic',this)">Diagnostic</button>
+    <button class="filter-btn" onclick="filterItems('faq','regime',this)">Régime</button>
+    <button class="filter-btn" onclick="filterItems('faq','symptomes',this)">Symptômes</button>
+    <button class="filter-btn" onclick="filterItems('faq','traitement',this)">Traitements</button>
+    <button class="filter-btn" onclick="filterItems('faq','vie',this)">Vie quotidienne</button>
+  </div>
+  <div id="faq-list"></div>
+</div>
+
+<!-- ════════ IDÉES REÇUES ════════ -->
+<div id="idees" class="section">
+  <div class="sec-title"><span class="sec-num">09</span> Idées reçues — démystifier le SII</div>
+  <div class="filter-bar" id="idees-filters">
+    <button class="filter-btn active" onclick="filterItems('idees','all',this)">Toutes</button>
+    <button class="filter-btn" onclick="filterItems('idees','alim',this)">Alimentation</button>
+    <button class="filter-btn" onclick="filterItems('idees','psy',this)">Psychologie</button>
+    <button class="filter-btn" onclick="filterItems('idees','med',this)">Médical</button>
+    <button class="filter-btn" onclick="filterItems('idees','social',this)">Social</button>
+  </div>
+  <div id="idees-list"></div>
+</div>
+
+<!-- ════════ LEXIQUE ════════ -->
+<div id="lexique" class="section">
+  <div class="sec-title"><span class="sec-num">10</span> Lexique complet</div>
+  <div id="lex-list"></div>
+</div>
+
+</div><!-- /container -->
+
+<footer>
+  <p>Dossier pédagogique BTS Diététique · Ne remplace pas l'avis d'un médecin gastro-entérologue</p>
+  <p style="margin-top:.3rem">Sources : HAS · SNFGE · Monash University · Rome Foundation · Ameli.fr — 2024</p>
+</footer>
+
+<script>
+// ── Navigation ────────────────────────────────────────────────────────────────
+function showTab(id,btn){
+  document.querySelectorAll('.section').forEach(s=>s.classList.remove('active'));
+  document.querySelectorAll('.nav button').forEach(b=>b.classList.remove('active'));
+  document.getElementById(id).classList.add('active');
+  btn.classList.add('active');
+  window.scrollTo({top:0,behavior:'smooth'});
+}
+
+// ── Accordion ─────────────────────────────────────────────────────────────────
+function toggleAcc(el){
+  const body=el.nextElementSibling;
+  const arrow=el.querySelector('.acc-arrow');
+  const open=body.classList.contains('open');
+  body.classList.toggle('open',!open);
+  arrow.style.transform=open?'':'rotate(180deg)';
+}
+
+// ── Filter ────────────────────────────────────────────────────────────────────
+function filterItems(section,cat,btn){
+  document.querySelectorAll(`#${section}-filters .filter-btn`).forEach(b=>b.classList.remove('active'));
+  btn.classList.add('active');
+  document.querySelectorAll(`#${section}-list [data-cat]`).forEach(el=>{
+    el.classList.toggle('hidden',cat!=='all'&&el.dataset.cat!==cat);
+  });
+}
+
+// ── Points clés ───────────────────────────────────────────────────────────────
+const keys=[
+  ['SII = diagnostic d\'exclusion','Toujours éliminer MICI, maladie cœliaque, cancer colorectal avant de confirmer le SII.'],
+  ['Approche multimodale indispensable','Régime seul insuffisant — gestion du stress, activité physique, TCC si besoin.'],
+  ['Régime FODMAPs = outil temporaire','La réintroduction (phase 2) est obligatoire. Exclusion permanente → microbiote appauvri.'],
+  ['Accompagnement diététique = 2× meilleurs résultats','Moins de carences, meilleure réintroduction, alimentation plus variée à terme.'],
+  ['Journal alimentaire = outil diagnostique central','Corrélation symptômes/aliments/stress sur 2–4 semaines — indispensable à la réintroduction.'],
+  ['Variabilité inter-individuelle majeure','Personnaliser systématiquement. Jamais de régime copié-collé entre patients.'],
+  ['Ne pas pathologiser l\'alimentation','Objectif : alimentation aussi libre que possible. L\'orthorexie est un risque réel dans le SII.'],
+];
+const kl=document.getElementById('key-list');
+keys.forEach(([t,d],i)=>{
+  const div=document.createElement('div');
+  div.className='key-item';
+  div.innerHTML=`<div class="key-num">${i+1}</div><div><div class="key-title">${t}</div><div class="key-body">${d}</div></div>`;
+  kl.appendChild(div);
+});
+
+// ── FAQ ───────────────────────────────────────────────────────────────────────
+const catStyle={
+  diagnostic:'background:var(--blue-l);color:#0C447C',
+  regime:'background:var(--green-l);color:var(--green)',
+  symptomes:'background:var(--amber-l);color:var(--amber)',
+  traitement:'background:var(--coral-l);color:var(--coral)',
+  vie:'background:var(--purple-l);color:var(--purple)',
+};
+const catLabel={diagnostic:'Diagnostic',regime:'Régime',symptomes:'Symptômes',traitement:'Traitement',vie:'Vie quotidienne'};
+const faqs=[
+  ['diagnostic','Est-ce que mon SII peut guérir définitivement ?','Le SII est chronique mais ses symptômes peuvent considérablement diminuer. ~30 % des patients atteignent une rémission spontanée après 5 ans. Facteurs de bon pronostic : prise en charge précoce, bonne réponse au régime FODMAPs, absence de comorbidité anxieuse sévère.'],
+  ['diagnostic','Comment savoir si j\'ai un SII ou une maladie plus grave ?','Le médecin élimine les maladies organiques : NFS, CRP, sérologie cœliaque, TSH, calprotectine fécale, et coloscopie si l\'âge ou les symptômes le justifient. Si les signes d\'alarme sont absents et les examens normaux → SII le plus probable.'],
+  ['regime','Dois-je arrêter totalement le gluten ?','Non dans la majorité des cas. Le problème sont les fructanes du blé, pas le gluten lui-même. Le pain au levain est souvent bien toléré. Une exclusion du gluten n\'est nécessaire que si la maladie cœliaque est confirmée par biopsie duodénale.'],
+  ['regime','Le régime FODMAPs est-il difficile à suivre ?','La phase d\'élimination est contraignante mais des outils existent : application Monash FODMAP, guides de recettes. 80 % des patients suivis par un diététicien mangent normalement en phase 3, avec seulement 2–3 catégories à surveiller.'],
+  ['regime','Puis-je manger au restaurant avec le SII ?','Oui. Stratégies : sauces à part, viande/poisson grillé + légumes vapeur + riz, signaler l\'intolérance à l\'oignon/ail. Les restaurants asiatiques (vietnamien, japonais) proposent souvent des plats naturellement pauvres en FODMAPs.'],
+  ['symptomes','Pourquoi les symptômes sont-ils pires le matin ?','Le réflexe gastro-colique est exagéré dans le SII : l\'arrivée de nourriture dans l\'estomac déclenche des contractions coliques disproportionnées. C\'est pourquoi le premier repas de la journée provoque souvent des symptômes.'],
+  ['symptomes','Le stress déclenche vraiment mes crises — c\'est psychologique ?','C\'est physique ET psychologique, liés par l\'axe cerveau-intestin. Le stress active le système nerveux sympathique qui perturbe la motricité intestinale et abaisse le seuil de douleur viscérale. Ce n\'est pas "dans la tête" — c\'est un mécanisme neurobiologique documenté.'],
+  ['symptomes','Pourquoi les ballonnements sont-ils pires le soir ?','Ils résultent de la fermentation progressive des FODMAPs par les bactéries du côlon au fil de la journée. Solutions : fractionner les repas, éviter les FODMAPs le soir, marche post-dîner, proscrire les boissons gazeuses en soirée.'],
+  ['traitement','Y a-t-il des médicaments spécifiques au SII ?','Il n\'existe pas de médicament curatif. La prise en charge cible les symptômes dominants : antispasmodiques (douleurs), laxatifs osmotiques (SII-C), lopéramide (SII-D), antidépresseurs tricycliques à faibles doses (hypersensibilité viscérale). Le régime reste le pilier principal.'],
+  ['traitement','L\'hypnothérapie peut-elle aider ?','L\'hypnothérapie centrée sur l\'intestin (gut-directed hypnotherapy) est la thérapie complémentaire la mieux documentée dans le SII. Elle agit sur l\'axe cerveau-intestin. Les TCC sont également efficaces sur l\'anxiété associée.'],
+  ['traitement','Les probiotiques guérissent-ils le SII ?','Non, mais certaines souches améliorent modestement certains symptômes. L\'effet est souche-spécifique. Les mieux documentées : Bifidobacterium infantis 35624, Lactobacillus acidophilus NCFM. Évaluer sur 4–6 semaines minimum.'],
+  ['vie','Le SII peut-il évoluer vers un cancer ?','Non. Le SII n\'est pas prénéoplasique et n\'augmente pas le risque de cancer colorectal. En revanche, l\'apparition de nouveaux symptômes (sang, perte de poids) impose une consultation médicale urgente.'],
+  ['vie','Peut-on bénéficier d\'aménagements au travail ?','Pour les formes sévères, une RQTH (Reconnaissance en Qualité de Travailleur Handicapé) peut être envisagée. Elle permet des aménagements : accès facilité aux toilettes, flexibilité horaire pour les repas. À discuter avec le médecin du travail.'],
+  ['vie','Le SII pendant la grossesse — y a-t-il des risques ?','Le SII n\'augmente pas le risque pour la grossesse ou le fœtus. Cependant, la progestérone ralentit le transit et peut aggraver les symptômes. Le régime FODMAPs peut être adapté sous supervision. Certains médicaments sont contre-indiqués — toujours consulter.'],
+];
+const fl=document.getElementById('faq-list');
+faqs.forEach(([cat,q,a])=>{
+  const d=document.createElement('div');
+  d.className='accordion';d.dataset.cat=cat;
+  const style=catStyle[cat]||'';
+  d.innerHTML=`<div class="acc-head" onclick="toggleAcc(this)"><span><span class="cat-tag" style="${style}">${catLabel[cat]}</span>&nbsp;&nbsp;${q}</span><i class="ti ti-chevron-down acc-arrow"></i></div><div class="acc-body">${a}</div>`;
+  fl.appendChild(d);
+});
+
+// ── Idées reçues ──────────────────────────────────────────────────────────────
+const idees=[
+  ['psy','« Le SII, c\'est dans la tête »','Faux. Le SII est une pathologie neuro-intestinale réelle : hypersensibilité viscérale documentée par manométrie, dysbiose mesurable, perméabilité intestinale augmentée. La psychologie est une comorbidité fréquente, pas la cause unique. Cette idée reçue blesse profondément les patients.'],
+  ['alim','« Il faut arrêter totalement le gluten »','Faux dans la majorité des cas. Le problème sont les fructanes du blé, pas le gluten. Une exclusion abusive du gluten appauvrit le microbiote, crée des carences inutiles et limite inutilement la qualité de vie.'],
+  ['alim','« Le régime FODMAPs doit être suivi à vie strictement »','Faux et contre-productif. Un régime d\'élimination permanent appauvrit le microbiote et augmente le risque de carences. La phase 3 permet de retrouver une alimentation large et variée avec seulement les vrais déclencheurs évités.'],
+  ['alim','« Les fibres sont mauvaises pour le SII »','Faux globalement. Seules les fibres insolubles (son de blé) peuvent aggraver certains cas. Les fibres solubles (psyllium, avoine, chia) sont souvent bénéfiques, surtout dans le SII-C. Supprimer toutes les fibres est une erreur qui aggrave la constipation.'],
+  ['med','« Les probiotiques guérissent le SII »','Exagéré. L\'effet est souche-spécifique et variable selon les patients. Les probiotiques sont un complément utile dans certains cas, pas un traitement curatif du SII.'],
+  ['med','« Si les examens sont normaux, je ne suis pas vraiment malade »','Faux. La normalité des examens confirme le diagnostic de SII (trouble fonctionnel). Elle ne signifie pas que les symptômes sont imaginaires ou moins réels — l\'impact sur la qualité de vie peut être majeur.'],
+  ['social','« Le SII touche surtout les femmes fragiles »','Faux et stigmatisant. Des facteurs biologiques (hormones sexuelles, récepteurs sérotoninergiques intestinaux) expliquent la différence homme/femme. Ce n\'est pas une question de fragilité ou de personnalité.'],
+  ['psy','« Le stress est la seule cause du SII »','Faux. Le stress est un facteur aggravant via l\'axe cerveau-intestin, mais il n\'est pas la cause unique. De nombreux patients ont un SII sévère sans trouble psychologique notable. L\'anxiété peut être une conséquence du SII, pas sa cause.'],
+  ['alim','« Manger plus de fruits et légumes guérit le SII »','Nuancé. Certains fruits et légumes très sains (pomme, oignon, chou-fleur) sont riches en FODMAPs et peuvent aggraver les symptômes. La qualité et la tolérance individuelle priment sur la quantité.'],
+  ['med','« Le SII va forcément évoluer vers une maladie grave »','Faux. Le SII n\'est pas prénéoplasique et n\'évolue pas vers une MICI ou un cancer. En revanche, l\'apparition de nouveaux symptômes (signes d\'alarme) doit toujours être évaluée médicalement.'],
+  ['social','« Il suffit de faire attention à ce qu\'on mange »','Insuffisant. L\'alimentation est un levier majeur mais pas le seul. Stress, sommeil, activité physique et gestion de l\'axe cerveau-intestin sont tout aussi importants. La prise en charge doit être holistique.'],
+  ['psy','« Le SII n\'est pas une vraie maladie — c\'est fonctionnel »','Faux. "Fonctionnel" ne signifie pas imaginaire ou moins grave. Le SII est reconnu comme maladie à part entière avec des mécanismes biologiques identifiés. Son impact sur la qualité de vie peut être comparable à des maladies organiques sévères.'],
+];
+const il=document.getElementById('idees-list');
+idees.forEach(([cat,myth,truth])=>{
+  const d=document.createElement('div');
+  d.className='myth-block';d.dataset.cat=cat;
+  d.innerHTML=`<div class="myth-row"><span class="myth-icon">✗</span><span><strong>${myth}</strong></span></div><div class="truth-row"><span class="truth-icon">✓</span><span>${truth}</span></div>`;
+  il.appendChild(d);
+});
+
+// ── Lexique ───────────────────────────────────────────────────────────────────
+const lex=[
+  ['A',[
+    ['Aérophagie','Déglutition excessive d\'air → ballonnements et éructations. Aggravée par les repas rapides, les pailles, le chewing-gum.'],
+    ['Antispasmodique','Médicament relaxant les muscles lisses intestinaux (mébévérine, phloroglucinol). Traitement symptomatique des douleurs.'],
+    ['Axe cerveau-intestin','Communication bidirectionnelle SNC ↔ système nerveux entérique via le nerf vague. Rôle central dans la physiopathologie du SII.'],
+  ]],['B',[
+    ['Bristol (échelle de)','Types 1–2 : constipation sévère · Types 3–4 : consistance idéale · Types 5–7 : diarrhée. Outil de classification du sous-type de SII.'],
+  ]],['C',[
+    ['Calprotectine fécale','Marqueur fécal élevé dans les MICI et normal dans le SII. Aide au diagnostic différentiel.'],
+    ['Colopathie fonctionnelle','Terme synonyme de SII.'],
+    ['Critères Rome IV','Critères diagnostiques internationaux des troubles fonctionnels gastro-intestinaux. Mis à jour en 2016.'],
+  ]],['D',[
+    ['Dysbiose intestinale','Déséquilibre du microbiote intestinal — ↓ diversité bactérienne bénéfique. Peut être causée par antibiothérapie, alimentation pauvre en fibres.'],
+    ['Dysmotilité intestinale','Perturbation du péristaltisme intestinal — accéléré (SII-D) ou ralenti (SII-C).'],
+  ]],['F',[
+    ['FODMAPs','Fermentable Oligosaccharides Disaccharides Monosaccharides And Polyols — glucides à chaînes courtes fermentescibles, mal absorbés dans l\'intestin grêle.'],
+    ['Fructane','Polymère de fructose présent dans le blé, l\'oignon, l\'ail — FODMAP souvent le plus problématique dans le SII.'],
+  ]],['G',[
+    ['GOS','Galacto-oligosaccharides — FODMAPs présents dans les légumineuses (lentilles, pois chiches, haricots).'],
+    ['Gut-directed hypnotherapy','Hypnothérapie centrée sur l\'intestin. Niveau de preuve élevé dans le SII. Agit sur l\'axe cerveau-intestin.'],
+  ]],['H',[
+    ['Hypersensibilité viscérale','Abaissement du seuil de douleur intestinal — mécanisme central du SII. Objectivé par manométrie ano-rectale.'],
+    ['Histamine (intolérance)','Intolérance à l\'histamine alimentaire pouvant coexister avec le SII et aggraver les symptômes.'],
+  ]],['I',[
+    ['IBS-SSS','Irritable Bowel Syndrome Symptom Severity Score. Score de sévérité sur 500 : léger <175, modéré 175–300, sévère >300.'],
+    ['Inflammation de bas grade','Inflammation intestinale subtile non visible à la biopsie standard mais mesurable par biomarqueurs.'],
+  ]],['L',[
+    ['Lactose','Disaccharide du lait hydrolysé par la lactase en glucose + galactose. Non digéré si déficit en lactase → fermentation → symptômes.'],
+    ['Leaky gut','Augmentation de la perméabilité de la muqueuse intestinale — zonuline élevée. Favorise l\'inflammation de bas grade.'],
+    ['Linaclotide','Agoniste de la guanylate cyclase C — médicament approuvé pour le SII-C sévère (Constella en Europe).'],
+  ]],['M',[
+    ['Microbiote intestinal','Ensemble des micro-organismes du tube digestif (~100 000 milliards de bactéries). Rôle majeur dans le SII.'],
+    ['MICI','Maladies Inflammatoires Chroniques de l\'Intestin (Crohn, RCH) — à distinguer du SII par les biopsies et la coloscopie.'],
+    ['Monash University FODMAP','Protocole et base de données de référence pour le régime pauvre en FODMAPs. Application iOS/Android disponible.'],
+  ]],['N',[
+    ['Nerf vague','10e nerf crânien — voie principale cerveau-intestin. 80 % des fibres sont afférentes (intestin → cerveau).'],
+  ]],['P',[
+    ['Polyol','Alcool de sucre (sorbitol E420, mannitol E421, xylitol) — absorption intestinale partielle → osmose + fermentation.'],
+    ['Post-infectieux (SII-PI)','SII développé dans les 6 mois suivant une gastro-entérite aiguë. Représente 6–17 % des cas de SII.'],
+    ['Probiotique','Micro-organisme vivant conférant un bénéfice pour la santé de l\'hôte (OMS). Efficacité souche-spécifique dans le SII.'],
+    ['Psyllium blond','Fibre soluble (Plantago ovata) — référence dans le SII-C. Forme un gel visqueux augmentant le volume des selles. À prendre avec beaucoup d\'eau.'],
+  ]],['R',[
+    ['Réflexe gastro-colique','Accélération du transit colique déclenchée par l\'arrivée de nourriture dans l\'estomac. Exagéré dans le SII.'],
+    ['Réintroduction (phase 2)','Retour progressif structuré des aliments exclus, groupe par groupe, pour identifier les seuils de tolérance individuels.'],
+  ]],['S',[
+    ['SIBO','Small Intestinal Bacterial Overgrowth — pullulation bactérienne de l\'intestin grêle. Comorbidité fréquente du SII.'],
+    ['Système nerveux entérique','~500 millions de neurones intestinaux — surnommé "deuxième cerveau". Régule motricité, sécrétion et perméabilité.'],
+    ['Sérotonine (5-HT)','90 % produite dans l\'intestin. Régule la motricité et la sensibilité intestinales. Déséquilibrée dans le SII.'],
+  ]],['T',[
+    ['TCC','Thérapies Cognitivo-Comportementales — efficaces dans le SII pour réduire l\'hypervigilance aux symptômes et l\'anxiété.'],
+    ['Ténesme','Besoin urgent, douloureux et souvent impérieux d\'aller à la selle, avec émission incomplète ou absente.'],
+  ]],['Z',[
+    ['Zonuline','Protéine régulatrice des jonctions serrées intestinales — élevée dans le SII. Marqueur d\'augmentation de la perméabilité.'],
+  ]],
+];
+const ll=document.getElementById('lex-list');
+lex.forEach(([letter,terms])=>{
+  const lh=document.createElement('div');lh.className='lex-letter';lh.textContent=letter;ll.appendChild(lh);
+  const card=document.createElement('div');card.className='card';card.style.marginBottom='.5rem';
+  terms.forEach(([t,d])=>{
+    const item=document.createElement('div');item.className='lex-item';
+    item.innerHTML=`<div class="lex-term">${t}</div><div class="lex-def">${d}</div>`;
+    card.appendChild(item);
+  });
+  ll.appendChild(card);
+});
+</script>
+</body>
+</html>
