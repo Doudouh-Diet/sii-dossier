@@ -210,10 +210,11 @@ footer{text-align:center;padding:2rem 1rem;font-size:.78rem;color:var(--gray-tex
     <button onclick="showTab('consequences',this)"><i class="ti ti-activity"></i> Conséquences</button>
     <button onclick="showTab('alimentation',this)"><i class="ti ti-salad"></i> Conseils alim.</button>
     <button onclick="showTab('aliments',this)"><i class="ti ti-apple"></i> Aliments</button>
-    <button onclick="showTab('cas',this)"><i class="ti ti-users"></i> Cas patients</button>
+    <button onclick="showTab('cas',this)"><i class="ti ti-list-check"></i> Protocole FODMAPs</button>
     <button onclick="showTab('points',this)"><i class="ti ti-star"></i> Points clés</button>
     <button onclick="showTab('ressources',this)"><i class="ti ti-building-hospital"></i> Ressources</button>
     <button onclick="showTab('faq',this)"><i class="ti ti-help"></i> FAQ</button>
+    <button onclick="showTab('echec',this)"><i class="ti ti-alert-circle"></i> Échec FODMAPs</button>
     <button onclick="showTab('idees',this)"><i class="ti ti-bulb"></i> Idées reçues</button>
     <button onclick="showTab('lexique',this)"><i class="ti ti-book"></i> Lexique</button>
   </nav>
@@ -371,6 +372,26 @@ footer{text-align:center;padding:2rem 1rem;font-size:.78rem;color:var(--gray-tex
   </div>
 
   <div class="card">
+    <h3><i class="ti ti-test-pipe" style="color:var(--teal)"></i> Phase 2 — Doses concrètes de réintroduction (protocole Monash)</h3>
+    <p style="font-size:.85rem;color:var(--gray-text);margin-bottom:.8rem">Principe : tester un seul groupe à la fois sur 3 jours. Entre chaque groupe, revenir 2–3 jours à l'élimination stricte pour remettre les symptômes à zéro avant le test suivant.</p>
+    <div class="tbl-wrap">
+      <table>
+        <thead><tr><th>Groupe FODMAP</th><th>Aliment test</th><th>Jour 1</th><th>Jour 2</th><th>Jour 3</th></tr></thead>
+        <tbody>
+          <tr><td><strong>Lactose</strong></td><td>Lait de vache</td><td>125 mL (½ verre)</td><td>250 mL (1 verre)</td><td>500 mL</td></tr>
+          <tr><td><strong>Fructose</strong></td><td>Miel</td><td>1 c.c. (5 g)</td><td>2 c.c. (10 g)</td><td>4 c.c. (20 g)</td></tr>
+          <tr><td><strong>Fructanes blé</strong></td><td>Pain de blé</td><td>1 tranche (35 g)</td><td>2 tranches (70 g)</td><td>3 tranches (105 g)</td></tr>
+          <tr><td><strong>Fructanes oignon</strong></td><td>Oignon cuit</td><td>25 g (¼ petit)</td><td>50 g (½ petit)</td><td>75 g (¾ petit)</td></tr>
+          <tr><td><strong>GOS</strong></td><td>Lentilles cuites</td><td>40 g (2 c.s.)</td><td>80 g (4 c.s.)</td><td>120 g (6 c.s.)</td></tr>
+          <tr><td><strong>Polyols — sorbitol</strong></td><td>Avocat</td><td>¼ avocat</td><td>½ avocat</td><td>1 avocat entier</td></tr>
+          <tr><td><strong>Polyols — mannitol</strong></td><td>Champignons cuits</td><td>40 g</td><td>75 g</td><td>110 g</td></tr>
+        </tbody>
+      </table>
+    </div>
+    <div class="alert alert-info" style="margin-top:.8rem"><i class="ti ti-info-circle"></i><span>Noter les symptômes sur une échelle 0–10 dans les 2h et les 24h après chaque dose. Le <strong>seuil de tolérance</strong> est la dose au-delà de laquelle le score dépasse 3–4. En dessous → aliment autorisé en portion maîtrisée. Dès le jour 1 intolérant → FODMAP à éviter.</span></div>
+  </div>
+
+  <div class="card">
     <h3><i class="ti ti-topology-ring-3" style="color:var(--purple)"></i> Acronyme FODMAPs</h3>
     <div class="tbl-wrap">
       <table>
@@ -449,109 +470,228 @@ footer{text-align:center;padding:2rem 1rem;font-size:.78rem;color:var(--gray-tex
       </table>
     </div>
   </div>
+
+  <!-- BASE DE DONNÉES ALIMENTS -->
+  <div class="card">
+    <h3><i class="ti ti-database" style="color:var(--blue)"></i> Base de données FODMAPs — teneurs par aliment</h3>
+    <p style="font-size:.85rem;color:var(--gray-text);margin-bottom:.8rem">Teneurs basées sur la base Monash University (2024). La charge FODMAPs dépend à la fois de la teneur et de la portion consommée.</p>
+    <div class="filter-bar" id="alim-filters">
+      <button class="filter-btn active" onclick="filterAlim('all',this)">Tous</button>
+      <button class="filter-btn" onclick="filterAlim('cereales',this)">Céréales</button>
+      <button class="filter-btn" onclick="filterAlim('legumes',this)">Légumes</button>
+      <button class="filter-btn" onclick="filterAlim('fruits',this)">Fruits</button>
+      <button class="filter-btn" onclick="filterAlim('laitages',this)">Laitages</button>
+      <button class="filter-btn" onclick="filterAlim('proteines',this)">Protéines</button>
+      <button class="filter-btn" onclick="filterAlim('condiments',this)">Condiments</button>
+      <button class="filter-btn" onclick="filterAlim('boissons',this)">Boissons</button>
+    </div>
+    <div class="tbl-wrap">
+      <table id="alim-table">
+        <thead><tr><th>Aliment</th><th>Portion</th><th>Niveau</th><th>FODMAPs impliqués</th><th>Remarque clé</th></tr></thead>
+        <tbody id="alim-body"></tbody>
+      </table>
+    </div>
+    <p style="font-size:.75rem;color:var(--gray-text);margin-top:.6rem">🟢 Faible = bien toléré en phase 1 &nbsp;·&nbsp; 🔴 Élevé = à éviter en phase 1 &nbsp;·&nbsp; ⚫ Variable = dépend fortement de la portion ou du mode de préparation</p>
+  </div>
 </div>
 
-<!-- ════════ CAS PATIENTS ════════ -->
+<!-- ════════ PROTOCOLE FODMAPs ════════ -->
 <div id="cas" class="section">
-  <div class="sec-title"><span class="sec-num">05</span> Cas patients — protocoles détaillés</div>
-  <div class="alert alert-info"><i class="ti ti-info-circle"></i><span>3 cas représentatifs des profils les plus fréquents. Chaque protocole est individualisé selon le sous-type, le mode de vie et les contraintes du patient.</span></div>
+  <div class="sec-title"><span class="sec-num">05</span> Protocole FODMAPs — guide complet des 3 phases</div>
 
-  <!-- CAS 1 -->
-  <div class="cas-card" style="border-left-color:var(--blue)">
-    <div class="cas-header">
-      <div class="cas-avatar" style="background:var(--blue-l);color:var(--blue)">SC</div>
-      <div>
-        <div class="cas-name">Sophie, 28 ans — Étudiante</div>
-        <div class="cas-sub">SII-D (diarrhée dominante) · Stress élevé · Vie étudiante</div>
-        <div class="chips"><span class="chip chip-blue">SII-D</span><span class="chip chip-purple">Anxiété</span><span class="chip chip-amber">Post-infectieux</span></div>
+  <div class="alert alert-info"><i class="ti ti-info-circle"></i><span>Le régime FODMAPs n'est pas un régime classique — c'est un protocole médical structuré en 3 phases obligatoires. Sauter une phase ou mal l'appliquer compromet tout le travail.</span></div>
+
+  <!-- VUE D'ENSEMBLE -->
+  <div class="card">
+    <h3><i class="ti ti-map" style="color:var(--blue)"></i> Vue d'ensemble des 3 phases</h3>
+    <div class="phases" style="margin-top:.6rem">
+      <div class="phase p1">
+        <div class="phase-title">Phase 1 · 2–6 semaines</div>
+        <div class="phase-sub">Élimination stricte</div>
+        <p>Suppression de TOUS les FODMAPs simultanément. But : évaluer si le régime est efficace pour ce patient. Si amélioration → continuer. Si aucune amélioration à 6 semaines avec bonne observance → le SII n'est probablement pas FODMAP-dépendant.</p>
+      </div>
+      <div class="phase p2">
+        <div class="phase-title">Phase 2 · 6–10 semaines</div>
+        <div class="phase-sub">Réintroduction structurée</div>
+        <p>Un seul FODMAP testé à la fois, groupe par groupe. Doses progressives sur 3 jours. Identification précise des seuils de tolérance individuels. Phase la plus longue et la plus informatrice.</p>
+      </div>
+      <div class="phase p3">
+        <div class="phase-title">Phase 3 · à vie</div>
+        <div class="phase-sub">Régime personnalisé</div>
+        <p>Seuls les FODMAPs réellement mal tolérés restent évités, aux doses qui déclenchent des symptômes. Alimentation la plus large et la plus variée possible. Réévaluation tous les 6 mois.</p>
       </div>
     </div>
-    <div class="cas-2col">
-      <div class="mini-box"><h4>Bilan initial</h4><ul>
-        <li>6–8 selles/jour (Bristol 6–7) avec urgences</li>
-        <li>Café × 3/j, sandwichs blé, sodas</li>
-        <li>IMC 20 · pas de carence</li>
-        <li>Score IBS-SSS : 320/500 (sévère)</li>
-      </ul></div>
-      <div class="mini-box"><h4>Objectifs</h4><ul>
-        <li>&lt;3 selles/jour, consistance améliorée</li>
-        <li>Supprimer les urgences défécatoires</li>
-        <li>Poids stable · budget étudiant</li>
-      </ul></div>
-    </div>
-    <div class="timeline">
-      <div class="tl-item"><div class="tl-title">Semaines 1–2 · Mesures de base</div><div class="tl-body">Café → 1 tasse/j (pas à jeun), sodas → eau plate, sandwichs blé → pain au levain ou riz. Arrêt chewing-gums et édulcorants. Journal alimentaire.</div></div>
-      <div class="tl-item"><div class="tl-title">Semaines 3–6 · Élimination FODMAPs complète</div><div class="tl-body">Suppression oignon, ail, blé, lait entier, pommes, miel. Menu type : flocons riz + lait sans lactose + banane (matin), poulet + riz + courgette (midi), saumon + quinoa + épinards (soir).</div></div>
-      <div class="tl-item"><div class="tl-title">Semaines 7–14 · Réintroduction groupe par groupe</div><div class="tl-body">Ordre : lactose → fructose → fructanes blé → fructanes oignon → GOS → polyols. Résultat : lactose OK petite quantité · fructanes oignon → urgences immédiates · polyols → bien tolérés.</div></div>
-      <div class="tl-item"><div class="tl-title">Semaine 15+ · Régime personnalisé</div><div class="tl-body">Seuls oignon et ail évités. Alternatives : huile infusée, ciboulette. Alimentation normalisée.</div></div>
-    </div>
-    <div class="alert alert-success" style="margin-top:.8rem"><i class="ti ti-check"></i><span><strong>Résultat à 3 mois :</strong> 2 selles/jour (Bristol 4), urgences disparues. Score IBS-SSS : 140/500 (−56 %).</span></div>
   </div>
 
-  <!-- CAS 2 -->
-  <div class="cas-card" style="border-left-color:var(--teal)">
-    <div class="cas-header">
-      <div class="cas-avatar" style="background:var(--teal-l);color:var(--teal)">MM</div>
+  <!-- PHASE 1 -->
+  <div class="card" style="border-left:4px solid #185FA5;border-radius:0 var(--radius) var(--radius) 0">
+    <h3><i class="ti ti-ban" style="color:var(--blue)"></i> Phase 1 en détail — l'élimination stricte</h3>
+    <p style="font-size:.85rem;color:var(--gray-text);margin-bottom:.8rem">L'objectif n'est pas de créer un régime permanent mais de créer une "ardoise vierge" qui permet d'observer si les symptômes s'améliorent sans FODMAPs.</p>
+
+    <div class="g2" style="margin-bottom:.8rem">
       <div>
-        <div class="cas-name">Marc, 42 ans — Cadre sédentaire</div>
-        <div class="cas-sub">SII-M (mixte) · IMC 27 · Repas d'affaires, déplacements</div>
-        <div class="chips"><span class="chip chip-teal">SII-M</span><span class="chip chip-amber">Sédentaire</span><span class="chip chip-blue">Restaurant ++</span></div>
+        <p style="font-size:.85rem;font-weight:600;margin-bottom:.4rem">Ce qu'on supprime entièrement</p>
+        <ul class="card" style="padding:.7rem .9rem;background:var(--red-l);border-color:var(--red-m)">
+          <li style="font-size:.82rem;color:#791F1F;margin-bottom:.25rem">Blé, seigle, orge et tous leurs dérivés</li>
+          <li style="font-size:.82rem;color:#791F1F;margin-bottom:.25rem">Oignon, ail, poireau, échalote (même cuits)</li>
+          <li style="font-size:.82rem;color:#791F1F;margin-bottom:.25rem">Lait de vache, fromage frais, crème, yaourt ordinaire</li>
+          <li style="font-size:.82rem;color:#791F1F;margin-bottom:.25rem">Légumineuses (lentilles, pois chiches, haricots)</li>
+          <li style="font-size:.82rem;color:#791F1F;margin-bottom:.25rem">Pomme, poire, mangue, cerise, pastèque</li>
+          <li style="font-size:.82rem;color:#791F1F;margin-bottom:.25rem">Miel, sirop d'agave, fructose ajouté</li>
+          <li style="font-size:.82rem;color:#791F1F">Édulcorants polyols (sorbitol E420, xylitol, mannitol E421)</li>
+        </ul>
+      </div>
+      <div>
+        <p style="font-size:.85rem;font-weight:600;margin-bottom:.4rem">Les pièges les plus fréquents</p>
+        <div style="display:flex;flex-direction:column;gap:.4rem">
+          <div style="background:var(--amber-l);border:1px solid var(--amber-m);border-radius:var(--radius-sm);padding:.6rem .8rem;font-size:.82rem;color:#633806"><strong>Faux levain :</strong> la plupart des pains "au levain" de supermarché contiennent de la levure ajoutée. Seul un levain fermé 12h+ dégrade vraiment les fructanes.</div>
+          <div style="background:var(--amber-l);border:1px solid var(--amber-m);border-radius:var(--radius-sm);padding:.6rem .8rem;font-size:.82rem;color:#633806"><strong>Sauces industrielles :</strong> oignon déshydraté en 3e ou 4e ingrédient dans presque toutes les sauces, bouillons, soupes.</div>
+          <div style="background:var(--amber-l);border:1px solid var(--amber-m);border-radius:var(--radius-sm);padding:.6rem .8rem;font-size:.82rem;color:#633806"><strong>Médicaments :</strong> le sorbitol et mannitol sont utilisés comme excipients dans de nombreux sirops et comprimés à croquer.</div>
+          <div style="background:var(--amber-l);border:1px solid var(--amber-m);border-radius:var(--radius-sm);padding:.6rem .8rem;font-size:.82rem;color:#633806"><strong>Chewing-gum et pastilles :</strong> quasi systématiquement au xylitol ou sorbitol — à arrêter complètement.</div>
+        </div>
       </div>
     </div>
-    <div class="cas-2col">
-      <div class="mini-box"><h4>Bilan initial</h4><ul>
-        <li>Alternance constipation / diarrhée hebdo</li>
-        <li>Ballonnements importants en soirée</li>
-        <li>Alcool 3×/sem · carence magnésium</li>
-        <li>Score IBS-SSS : 280/500</li>
-      </ul></div>
-      <div class="mini-box"><h4>Objectifs</h4><ul>
-        <li>Transit régulier (1 selle/jour)</li>
-        <li>Réduire ballonnements vespéraux</li>
-        <li>Perte de 3–4 kg · stratégie restaurant</li>
-      </ul></div>
-    </div>
-    <div class="timeline">
-      <div class="tl-item"><div class="tl-title">Semaines 1–2 · Journal alimentaire avec photos</div><div class="tl-body">Aliments fréquents : pain blanc × 2/j, bières × 3/sem, pommes en collation, sauces oignon. Marche 20 min midi introduite.</div></div>
-      <div class="tl-item"><div class="tl-title">Semaines 3–7 · Élimination ciblée pour cadre en déplacement</div><div class="tl-body">Pain blanc → levain ou riz au restaurant. Bière → vin rouge ou eau. Sauces à part. Magnésium : amandes + eaux riches (Hépar).</div></div>
-      <div class="tl-item"><div class="tl-title">Semaines 8–14 · Réintroduction avec grille hebdomadaire</div><div class="tl-body">Résultat : lactose OK &lt;150 mL · fructanes blé → ballonnements à 2 tranches · GOS → très mal tolérés · polyols → OK.</div></div>
-      <div class="tl-item"><div class="tl-title">Semaine 15+ · Maintenance</div><div class="tl-body">Éviction : légumineuses, pain blanc >1 tranche/j, alcool >1 verre sec. Grille de poche restaurant imprimée.</div></div>
-    </div>
-    <div class="alert alert-success" style="margin-top:.8rem"><i class="ti ti-check"></i><span><strong>Résultat à 3 mois :</strong> Transit régulier (1 selle/j), ballonnements quasi-disparus. Perte de 2,5 kg.</span></div>
+
+    <div class="alert alert-info"><i class="ti ti-clock"></i><span><strong>Durée minimale :</strong> 4 semaines pour observer une réponse. Prolonger jusqu'à 6 semaines si amélioration partielle. <strong>Au-delà de 6 semaines sans amélioration avec bonne observance → l'élimination doit s'arrêter</strong> et d'autres causes être explorées.</span></div>
   </div>
 
-  <!-- CAS 3 -->
-  <div class="cas-card" style="border-left-color:var(--purple)">
-    <div class="cas-header">
-      <div class="cas-avatar" style="background:var(--purple-l);color:var(--purple)">LA</div>
-      <div>
-        <div class="cas-name">Lucie, 55 ans — Retraitée, ménopause</div>
-        <div class="cas-sub">SII-C (constipation dominante) · Fibromyalgie · Végétarienne</div>
-        <div class="chips"><span class="chip chip-purple">SII-C</span><span class="chip chip-coral">Fibromyalgie</span><span class="chip chip-green">Végétarienne</span><span class="chip chip-amber">Périménopause</span></div>
+  <!-- PHASE 2 -->
+  <div class="card" style="border-left:4px solid var(--amber);border-radius:0 var(--radius) var(--radius) 0">
+    <h3><i class="ti ti-test-pipe" style="color:var(--amber)"></i> Phase 2 en détail — la réintroduction structurée</h3>
+    <p style="font-size:.85rem;color:var(--gray-text);margin-bottom:.8rem">C'est la phase la plus importante et la plus mal comprise. Elle ne sert pas à "revenir à la normale" — elle sert à identifier précisément quels FODMAPs posent problème <em>et à quelle dose</em>, pour construire un régime personnalisé le plus large possible.</p>
+
+    <div class="card" style="background:var(--amber-l);border-color:var(--amber-m);margin-bottom:.8rem">
+      <h3 style="color:#633806;font-size:.9rem"><i class="ti ti-bulb" style="color:var(--amber)"></i> Principe fondamental à comprendre</h3>
+      <p style="font-size:.83rem;color:#633806">On teste <strong>un seul aliment représentant un groupe FODMAP</strong> à la fois. Tester le lait de vache, c'est tester le lactose — pas tous les produits laitiers. Une fois le seuil du lait identifié, on peut tester le yaourt séparément car sa teneur en lactose est différente. Chaque aliment d'un groupe peut avoir un seuil différent selon sa concentration en FODMAPs.</p>
+    </div>
+
+    <!-- Principe des 3 jours -->
+    <p style="font-size:.88rem;font-weight:600;margin-bottom:.6rem;color:var(--dark)">Le protocole des 3 jours par groupe</p>
+    <div style="display:grid;grid-template-columns:repeat(auto-fit,minmax(160px,1fr));gap:.5rem;margin-bottom:.8rem">
+      <div style="background:var(--gray-bg);border-radius:var(--radius-sm);padding:.75rem;border:1px solid var(--gray-border);text-align:center">
+        <div style="font-size:1.2rem;font-weight:700;color:var(--blue);margin-bottom:.2rem">Jour 1</div>
+        <div style="font-size:.8rem;font-weight:600;color:var(--dark);margin-bottom:.2rem">Petite dose</div>
+        <div style="font-size:.78rem;color:var(--gray-text)">Ex : ½ verre de lait · 1 tranche de pain blé · 25g oignon</div>
+      </div>
+      <div style="background:var(--gray-bg);border-radius:var(--radius-sm);padding:.75rem;border:1px solid var(--gray-border);text-align:center">
+        <div style="font-size:1.2rem;font-weight:700;color:var(--amber);margin-bottom:.2rem">Jour 2</div>
+        <div style="font-size:.8rem;font-weight:600;color:var(--dark);margin-bottom:.2rem">Dose moyenne</div>
+        <div style="font-size:.78rem;color:var(--gray-text)">Ex : 1 verre de lait · 2 tranches · 50g oignon</div>
+      </div>
+      <div style="background:var(--gray-bg);border-radius:var(--radius-sm);padding:.75rem;border:1px solid var(--gray-border);text-align:center">
+        <div style="font-size:1.2rem;font-weight:700;color:var(--red);margin-bottom:.2rem">Jour 3</div>
+        <div style="font-size:.8rem;font-weight:600;color:var(--dark);margin-bottom:.2rem">Dose forte</div>
+        <div style="font-size:.78rem;color:var(--gray-text)">Ex : 500 mL lait · 3 tranches · 75g oignon</div>
+      </div>
+      <div style="background:var(--green-l);border-radius:var(--radius-sm);padding:.75rem;border:1px solid var(--green-m);text-align:center">
+        <div style="font-size:1.2rem;font-weight:700;color:var(--green);margin-bottom:.2rem">Jours 4–6</div>
+        <div style="font-size:.8rem;font-weight:600;color:#27500A;margin-bottom:.2rem">Retour phase 1</div>
+        <div style="font-size:.78rem;color:#3B6D11">Élimination stricte pour remettre les symptômes à zéro avant le groupe suivant</div>
       </div>
     </div>
-    <div class="alert alert-warn" style="margin-bottom:.8rem"><i class="ti ti-alert-triangle"></i><span>Cas complexe : végétarienne + SII-C → les légumineuses (GOS) sont la principale source protéique. Risque de carence protéique si élimination non compensée.</span></div>
-    <div class="cas-2col">
-      <div class="mini-box"><h4>Bilan initial</h4><ul>
-        <li>1 selle tous les 3–4 jours (Bristol 1–2)</li>
-        <li>Légumineuses quotidiennes</li>
-        <li>Ferritine 32 µg/L · carence B12</li>
-        <li>Score IBS-SSS : 240/500</li>
-      </ul></div>
-      <div class="mini-box"><h4>Objectifs</h4><ul>
-        <li>1 selle/jour (Bristol 3–4)</li>
-        <li>Maintenir l'apport protéique végétarien</li>
-        <li>Corriger carences fer + B12</li>
-      </ul></div>
+
+    <!-- Tableau des doses -->
+    <p style="font-size:.88rem;font-weight:600;margin-bottom:.5rem;color:var(--dark)">Doses de référence par groupe (protocole Monash)</p>
+    <div class="tbl-wrap" style="margin-bottom:.8rem">
+      <table>
+        <thead><tr><th>Groupe FODMAP</th><th>Aliment test</th><th>Jour 1</th><th>Jour 2</th><th>Jour 3</th></tr></thead>
+        <tbody>
+          <tr><td><strong>Lactose</strong></td><td>Lait de vache entier</td><td>125 mL</td><td>250 mL</td><td>500 mL</td></tr>
+          <tr><td><strong>Fructose</strong></td><td>Miel</td><td>1 c.c. (5 g)</td><td>2 c.c. (10 g)</td><td>4 c.c. (20 g)</td></tr>
+          <tr><td><strong>Fructanes — blé</strong></td><td>Pain de blé classique</td><td>1 tranche (35 g)</td><td>2 tranches (70 g)</td><td>3 tranches (105 g)</td></tr>
+          <tr><td><strong>Fructanes — oignon</strong></td><td>Oignon cuit</td><td>25 g (¼ petit)</td><td>50 g (½ petit)</td><td>75 g (¾ petit)</td></tr>
+          <tr><td><strong>GOS</strong></td><td>Lentilles cuites</td><td>40 g (2 c.s.)</td><td>80 g (4 c.s.)</td><td>120 g (6 c.s.)</td></tr>
+          <tr><td><strong>Polyols — sorbitol</strong></td><td>Avocat</td><td>¼ avocat</td><td>½ avocat</td><td>1 avocat entier</td></tr>
+          <tr><td><strong>Polyols — mannitol</strong></td><td>Champignons cuits</td><td>40 g</td><td>75 g</td><td>110 g</td></tr>
+        </tbody>
+      </table>
     </div>
-    <div class="timeline">
-      <div class="tl-item"><div class="tl-title">Semaines 1–2 · Bilan protéique avant exclusion</div><div class="tl-body">Apport calculé : 55 g/j (insuffisant). Alternatives : tofu ferme, tempeh, œufs. Prescription B12 + fer végétal (spiruline + vitamine C).</div></div>
-      <div class="tl-item"><div class="tl-title">Semaines 3–7 · Élimination + remplacement protéique</div><div class="tl-body">Menu : flocons avoine + lait amande + banane + chia (matin), tofu + riz + poivron (midi), quinoa + épinards + œufs (soir). Psyllium blond progressif avec 2 verres d'eau.</div></div>
-      <div class="tl-item"><div class="tl-title">Semaines 8–14 · Réintroduction — priorité aux GOS</div><div class="tl-body">Lentilles rincées (100g) → légères flatulences tolérables · pois chiches → ballonnements importants · haricots → insupportables. Lentilles maintenues 2×/semaine max.</div></div>
-      <div class="tl-item"><div class="tl-title">Semaine 15+ · Régime végétarien personnalisé</div><div class="tl-body">Protéines : tofu + tempeh + œufs + lentilles rincées (2×/sem) + parmesan. Psyllium quotidien + graines lin broyées. Ferritine à 3 mois : 48 µg/L.</div></div>
+    <div class="alert alert-warn" style="margin-bottom:.8rem"><i class="ti ti-alert-triangle"></i><span>On teste <strong>un seul aliment test à la fois</strong> — pas plusieurs aliments d'un même groupe simultanément. Le reste du repas doit être composé uniquement d'aliments de la phase 1 (pauvres en FODMAPs).</span></div>
+
+    <!-- Journal -->
+    <p style="font-size:.88rem;font-weight:600;margin-bottom:.5rem;color:var(--dark)">Le journal de réintroduction — comment le remplir</p>
+    <div class="tbl-wrap" style="margin-bottom:.8rem">
+      <table class="tbl-teal">
+        <thead><tr><th>À noter</th><th>Quand</th><th>Exemple</th></tr></thead>
+        <tbody>
+          <tr><td>FODMAP testé + aliment + dose</td><td>Au moment du test</td><td>"Lactose — lait demi-écrémé — 125 mL à 8h"</td></tr>
+          <tr><td>Symptômes digestifs (0–10)</td><td>2h après le repas test</td><td>"Ballonnements 3/10 · crampes légères 2/10"</td></tr>
+          <tr><td>Symptômes digestifs (0–10)</td><td>24h après le repas test</td><td>"Aucun symptôme résiduel — 0/10"</td></tr>
+          <tr><td>Autres symptômes éventuels</td><td>Tout au long de la journée</td><td>"Mal de tête 2h après · fatigue en soirée"</td></tr>
+          <tr><td>Consistance des selles (Bristol)</td><td>Chaque selle</td><td>"Bristol 4 — normale"</td></tr>
+          <tr><td>Contexte (stress, cycle, sommeil)</td><td>En fin de journée</td><td>"Journée stressante — résultats peut-être faussés"</td></tr>
+        </tbody>
+      </table>
     </div>
-    <div class="alert alert-success" style="margin-top:.8rem"><i class="ti ti-check"></i><span><strong>Résultat à 3 mois :</strong> 1 selle/jour (Bristol 3), ballonnements ÷ 3. Apport protéique : 62 g/j. Score IBS-SSS : 145/500.</span></div>
+
+    <!-- Seuil de tolérance -->
+    <p style="font-size:.88rem;font-weight:600;margin-bottom:.5rem;color:var(--dark)">Interpréter les résultats — identifier le seuil de tolérance</p>
+    <div style="display:grid;grid-template-columns:repeat(auto-fit,minmax(180px,1fr));gap:.5rem;margin-bottom:.8rem">
+      <div style="background:var(--green-l);border:1px solid var(--green-m);border-radius:var(--radius-sm);padding:.75rem">
+        <p style="font-size:.82rem;font-weight:600;color:#27500A;margin-bottom:.25rem">Jours 1, 2 et 3 tolérés (score &lt; 3)</p>
+        <p style="font-size:.8rem;color:#3B6D11">FODMAP libre — pas de restriction pour ce groupe. Aliment autorisé sans limite.</p>
+      </div>
+      <div style="background:var(--amber-l);border:1px solid var(--amber-m);border-radius:var(--radius-sm);padding:.75rem">
+        <p style="font-size:.82rem;font-weight:600;color:#633806;margin-bottom:.25rem">Jours 1–2 tolérés, jour 3 déclenche (score ≥ 4)</p>
+        <p style="font-size:.8rem;color:#854F0B">Seuil identifié entre la dose J2 et J3. Aliment autorisé en petite portion (dose J2 max). Note la quantité exacte.</p>
+      </div>
+      <div style="background:var(--red-l);border:1px solid var(--red-m);border-radius:var(--radius-sm);padding:.75rem">
+        <p style="font-size:.82rem;font-weight:600;color:#791F1F;margin-bottom:.25rem">Dès le jour 1, score ≥ 4</p>
+        <p style="font-size:.8rem;color:#A32D2D">FODMAP non toléré même en petite quantité. À éviter dans le régime personnalisé. Retenter dans 6 mois — les tolérances évoluent.</p>
+      </div>
+      <div style="background:var(--gray-bg);border:1px solid var(--gray-border);border-radius:var(--radius-sm);padding:.75rem">
+        <p style="font-size:.82rem;font-weight:600;color:var(--dark);margin-bottom:.25rem">Résultat non concluant</p>
+        <p style="font-size:.8rem;color:var(--gray-text)">Facteur confondant (stress, infection, cycle) → retester ce groupe à distance. Ne pas tirer de conclusion d'un test faussé.</p>
+      </div>
+    </div>
+
+    <div class="alert alert-info"><i class="ti ti-info-circle"></i><span>Le seuil de tolérance n'est pas forcément un score de 0 — l'objectif est un score ≤ 3 (léger, n'impacte pas la qualité de vie). Chercher le 0 absolu conduit souvent à des restrictions inutiles.</span></div>
   </div>
+
+  <!-- ORDRE DE RÉINTRODUCTION -->
+  <div class="card">
+    <h3><i class="ti ti-sort-ascending" style="color:var(--teal)"></i> Ordre recommandé de réintroduction</h3>
+    <p style="font-size:.85rem;color:var(--gray-text);margin-bottom:.7rem">L'ordre n'est pas imposé mais certains groupes sont conseillés en premier car ils sont fréquemment bien tolérés — ce qui motive le patient à continuer. Les groupes les plus fermentescibles (GOS, fructanes oignon) sont testés plus tard.</p>
+    <div class="timeline">
+      <div class="tl-item"><div class="tl-title">1er — Lactose <span class="chip chip-green" style="font-size:.72rem;margin-left:5px">souvent bien toléré</span></div><div class="tl-body">Commence souvent bien → encourage le patient. Le yaourt fermenté est généralement toléré même si le lait ne l'est pas (lactose réduit par fermentation).</div></div>
+      <div class="tl-item"><div class="tl-title">2e — Fructose (miel)</div><div class="tl-body">Souvent bien toléré en petite quantité. La cuisson réduit la fermentescibilité. Permet de réintroduire certains fruits.</div></div>
+      <div class="tl-item"><div class="tl-title">3e — Polyols sorbitol (avocat) <span class="chip chip-green" style="font-size:.72rem;margin-left:5px">souvent bien toléré</span></div><div class="tl-body">Fréquemment bien toléré à dose normale. Permet de réintroduire avocat, fruits à noyau en petite quantité.</div></div>
+      <div class="tl-item"><div class="tl-title">4e — Polyols mannitol (champignons)</div><div class="tl-body">Tolérance variable. Important à tester car champignons présents dans de nombreux plats cuisinés.</div></div>
+      <div class="tl-item"><div class="tl-title">5e — Fructanes blé (pain de blé)</div><div class="tl-body">Souvent problématique mais seuil variable. Identifier la dose tolérable permet de garder du pain au quotidien.</div></div>
+      <div class="tl-item"><div class="tl-title">6e — GOS (lentilles) <span class="chip chip-amber" style="font-size:.72rem;margin-left:5px">souvent difficile</span></div><div class="tl-body">Les légumineuses sont fréquemment mal tolérées. Attention aux patients végétariens — source protéique majeure à préserver si possible.</div></div>
+      <div class="tl-item" style="padding-bottom:0"><div class="tl-title">7e — Fructanes oignon <span class="chip chip-red" style="font-size:.72rem;margin-left:5px">souvent mal toléré</span></div><div class="tl-body">Le plus fermentescible. Souvent mal toléré même en petite dose. Tester en dernier quand le patient est motivé et a déjà de bons résultats avec les autres groupes.</div></div>
+    </div>
+  </div>
+
+  <!-- PHASE 3 -->
+  <div class="card" style="border-left:4px solid var(--green);border-radius:0 var(--radius) var(--radius) 0">
+    <h3><i class="ti ti-check-circle" style="color:var(--green)"></i> Phase 3 — le régime personnalisé définitif</h3>
+    <p style="font-size:.85rem;color:var(--gray-text);margin-bottom:.7rem">La phase 3 est le vrai objectif du protocole. Ce n'est pas un régime d'exclusion — c'est un régime de liberté maximale avec des repères clairs.</p>
+    <div class="g2">
+      <div>
+        <p style="font-size:.85rem;font-weight:600;margin-bottom:.4rem">Ce que le patient peut faire</p>
+        <ul style="font-size:.83rem;color:var(--gray-text)">
+          <li style="margin-bottom:.25rem">Manger librement tous les aliments des groupes tolérés</li>
+          <li style="margin-bottom:.25rem">Consommer les groupes partiellement tolérés jusqu'à leur seuil identifié</li>
+          <li style="margin-bottom:.25rem">Combiner des aliments de groupes différents (les effets ne s'additionnent pas toujours)</li>
+          <li style="margin-bottom:.25rem">Retester les FODMAPs mal tolérés tous les 6 mois (les seuils évoluent)</li>
+          <li>Manger au restaurant avec une stratégie simple (sauces à part, riz)</li>
+        </ul>
+      </div>
+      <div>
+        <p style="font-size:.85rem;font-weight:600;margin-bottom:.4rem">Les erreurs à éviter en phase 3</p>
+        <ul style="font-size:.83rem;color:var(--gray-text)">
+          <li style="margin-bottom:.25rem">Rester en élimination complète — appauvrissement du microbiote</li>
+          <li style="margin-bottom:.25rem">Ajouter des aliments non testés sans les évaluer</li>
+          <li style="margin-bottom:.25rem">Ne jamais retenter les aliments mal tolérés — les tolérances peuvent s'améliorer</li>
+          <li style="margin-bottom:.25rem">Développer une orthorexie autour des FODMAPs</li>
+          <li>Ne pas surveiller les carences si le régime reste restrictif</li>
+        </ul>
+      </div>
+    </div>
+    <div class="alert alert-success" style="margin-top:.7rem"><i class="ti ti-check"></i><span>Un patient en phase 3 bien conduite mange généralement <strong>normalement</strong> avec seulement 1 à 3 groupes de FODMAPs à surveiller — souvent les fructanes oignon/ail et parfois les GOS.</span></div>
+  </div>
+
 </div>
 
 <!-- ════════ POINTS CLÉS ════════ -->
@@ -610,6 +750,174 @@ footer{text-align:center;padding:2rem 1rem;font-size:.78rem;color:var(--gray-tex
     <button class="filter-btn" onclick="filterItems('faq','vie',this)">Vie quotidienne</button>
   </div>
   <div id="faq-list"></div>
+</div>
+
+<!-- ════════ ÉCHEC FODMAPs ════════ -->
+<div id="echec" class="section">
+  <div class="sec-title"><span class="sec-num" style="background:var(--amber)">!</span> Que faire en cas d'échec du régime FODMAPs ?</div>
+
+  <div class="alert alert-warn"><i class="ti ti-alert-triangle"></i><span><strong>Définition de l'échec :</strong> absence d'amélioration significative après <strong>6 semaines d'élimination stricte</strong> vérifiée par journal alimentaire. Le régime FODMAPs n'est efficace que chez 50 à 80 % des patients — l'échec n'est pas rare et ne doit pas être vécu comme un échec personnel.</span></div>
+
+  <!-- ÉTAPE 1 -->
+  <div class="card">
+    <h3><i class="ti ti-clipboard-check" style="color:var(--blue)"></i> Étape 1 — Vérifier l'observance avant tout</h3>
+    <p style="font-size:.85rem;color:var(--gray-text);margin-bottom:.7rem">La cause d'échec la plus fréquente est une application incomplète du régime, souvent involontaire. Reprendre le journal alimentaire ligne par ligne avec le patient avant de conclure à un vrai échec.</p>
+    <div class="g2">
+      <div style="background:var(--gray-bg);border-radius:var(--radius-sm);padding:.8rem;border:1px solid var(--gray-border)">
+        <p style="font-size:.82rem;font-weight:600;margin-bottom:.4rem;color:var(--dark)">Oignon et ail cachés</p>
+        <p style="font-size:.82rem;color:var(--gray-text)">Sauces industrielles, bouillons cubes, soupes en sachet, plats préparés — l'oignon déshydraté figure souvent en 3e ou 4e ingrédient. Lire systématiquement toutes les étiquettes.</p>
+      </div>
+      <div style="background:var(--gray-bg);border-radius:var(--radius-sm);padding:.8rem;border:1px solid var(--gray-border)">
+        <p style="font-size:.82rem;font-weight:600;margin-bottom:.4rem;color:var(--dark)">Faux pain au levain</p>
+        <p style="font-size:.82rem;color:var(--gray-text)">La majorité des pains "au levain" de grande surface contiennent de la levure ajoutée. Seul un levain long (12h+) dégrade réellement les fructanes du blé. Vérifier avec le boulanger.</p>
+      </div>
+      <div style="background:var(--gray-bg);border-radius:var(--radius-sm);padding:.8rem;border:1px solid var(--gray-border)">
+        <p style="font-size:.82rem;font-weight:600;margin-bottom:.4rem;color:var(--dark)">Polyols dans les médicaments</p>
+        <p style="font-size:.82rem;color:var(--gray-text)">Le mannitol et sorbitol sont utilisés comme excipients dans de nombreux sirops, comprimés à croquer et médicaments pédiatriques. Vérifier la notice de chaque médicament.</p>
+      </div>
+      <div style="background:var(--gray-bg);border-radius:var(--radius-sm);padding:.8rem;border:1px solid var(--gray-border)">
+        <p style="font-size:.82rem;font-weight:600;margin-bottom:.4rem;color:var(--dark)">Chewing-gums et pastilles</p>
+        <p style="font-size:.82rem;color:var(--gray-text)">Presque tous contiennent du xylitol (E967), sorbitol (E420) ou mannitol (E421) — polyols à fort effet fermentescible même en petite quantité.</p>
+      </div>
+    </div>
+    <div class="alert alert-success" style="margin-top:.6rem"><i class="ti ti-check"></i><span>Si une erreur est identifiée → recommencer la phase 1 proprement sur 4 semaines avec journal quotidien avant de conclure à un vrai échec.</span></div>
+  </div>
+
+  <!-- ÉTAPE 2 -->
+  <div class="card">
+    <h3><i class="ti ti-test-pipe" style="color:var(--amber)"></i> Étape 2 — Rechercher un SIBO</h3>
+    <p style="font-size:.85rem;color:var(--gray-text);margin-bottom:.5rem">Le SIBO (Small Intestinal Bacterial Overgrowth = pullulation bactérienne de l'intestin grêle) coexiste avec le SII dans <strong>30 à 80 % des cas</strong>. Il explique pourquoi le régime FODMAPs seul ne suffit pas.</p>
+    <div class="card" style="background:var(--blue-l);border-color:var(--blue-m);margin-bottom:.7rem">
+      <h3 style="color:#0C447C;font-size:.88rem">Qu'est-ce que le SIBO ?</h3>
+      <p style="font-size:.83rem;color:#0C447C">Normalement, l'intestin grêle contient très peu de bactéries. Dans le SIBO, des bactéries du côlon "remontent" dans l'intestin grêle et fermentent directement les aliments dès leur digestion — avant même qu'ils arrivent au côlon. Résultat : ballonnements et douleurs <em>immédiats</em> après les repas, même avec un régime pauvre en FODMAPs.</p>
+    </div>
+    <div class="card" style="background:var(--gray-bg);border-color:var(--gray-border);margin-bottom:.7rem">
+      <h3 style="font-size:.88rem">Le test respiratoire H₂/CH₄ — comment ça marche ?</h3>
+      <p style="font-size:.83rem;color:var(--gray-text)">Le patient boit une solution de lactulose ou glucose, puis souffle dans des tubes toutes les 20 minutes pendant 3 heures. Si des bactéries sont présentes dans l'intestin grêle, elles fermentent le substrat et produisent de l'hydrogène (H₂) ou du méthane (CH₄) mesurable dans l'air expiré. Examen prescrit par le gastro-entérologue.</p>
+    </div>
+    <div class="tbl-wrap">
+      <table class="tbl-teal">
+        <thead><tr><th>Résultat</th><th>Interprétation</th><th>Traitement</th></tr></thead>
+        <tbody>
+          <tr><td>H₂ élevé</td><td>SIBO bactérien</td><td>Rifaximine 14 jours (antibiotique non absorbé, agit uniquement dans l'intestin), puis reprendre les FODMAPs</td></tr>
+          <tr><td>CH₄ élevé</td><td>SIBO à méthanogènes</td><td>Rifaximine + néomycine 14 jours, puis réévaluation</td></tr>
+          <tr><td>Négatif</td><td>Pas de SIBO</td><td>Explorer les autres pistes</td></tr>
+        </tbody>
+      </table>
+    </div>
+    <p style="font-size:.8rem;color:var(--gray-text);margin-top:.5rem">Causes fréquentes de SIBO : ralentissement du transit, chirurgie digestive antérieure, hypothyroïdie, usage répété d'antibiotiques ou d'IPP (inhibiteurs de la pompe à protons).</p>
+  </div>
+
+  <!-- ÉTAPE 3 -->
+  <div class="card">
+    <h3><i class="ti ti-droplet" style="color:var(--teal)"></i> Étape 3 — Rechercher une intolérance histaminique (dosage DAO)</h3>
+    <p style="font-size:.85rem;color:var(--gray-text);margin-bottom:.5rem">L'intolérance à l'histamine peut coexister avec le SII et résister au régime FODMAPs car les aliments déclencheurs sont différents.</p>
+    <div class="card" style="background:var(--teal-l);border-color:var(--teal-m);margin-bottom:.7rem">
+      <h3 style="color:#085041;font-size:.88rem">Qu'est-ce que la DAO et son dosage ?</h3>
+      <p style="font-size:.83rem;color:#085041">La <strong>DAO (diamine oxydase)</strong> est une enzyme produite par les cellules de l'intestin grêle. Son rôle est de dégrader l'histamine alimentaire avant qu'elle passe dans le sang. Le <strong>dosage DAO</strong> est une simple prise de sang qui mesure son niveau d'activité. Un taux bas (&lt; 10 HDU/mL selon les laboratoires) signifie que la muqueuse intestinale ne produit pas assez de DAO — l'histamine s'accumule et déclenche des symptômes. Examen accessible en médecine de ville, sur prescription simple.</p>
+    </div>
+    <div class="card" style="background:var(--gray-bg);border-color:var(--gray-border);margin-bottom:.7rem">
+      <h3 style="font-size:.88rem">Aliments riches en histamine — différents des FODMAPs !</h3>
+      <div class="chips" style="margin-top:.3rem">
+        <span class="chip chip-red">Fromages affinés</span><span class="chip chip-red">Vins rouges</span><span class="chip chip-red">Charcuteries</span><span class="chip chip-red">Conserves de poisson</span><span class="chip chip-red">Tomates</span><span class="chip chip-red">Épinards</span><span class="chip chip-red">Poissons fumés</span><span class="chip chip-red">Vinaigre</span><span class="chip chip-red">Aliments fermentés</span>
+      </div>
+      <p style="font-size:.82rem;color:var(--gray-text);margin-top:.5rem">Symptômes caractéristiques (différents du SII pur) : maux de tête ou migraines après certains repas spécifiques · rougeurs cutanées · démangeaisons · nez qui coule sans allergie · palpitations · symptômes digestifs déclenchés surtout par vins, fromages affinés et conserves.</p>
+    </div>
+    <div class="tbl-wrap">
+      <table>
+        <thead><tr><th>Examen</th><th>Résultat si positif</th><th>Traitement</th></tr></thead>
+        <tbody>
+          <tr><td>Dosage DAO sérique (prise de sang)</td><td>Taux bas &lt; 10 HDU/mL</td><td>Régime pauvre en histamine + supplémentation DAO exogène avant repas à risque + traitement de la cause (perméabilité intestinale, SIBO)</td></tr>
+        </tbody>
+      </table>
+    </div>
+    <p style="font-size:.8rem;color:var(--gray-text);margin-top:.5rem">Ce qui diminue l'activité de la DAO : alcool, certains médicaments (anti-inflammatoires, certains antidépresseurs), carences en vitamine B6, cuivre, vitamine C. Corriger ces facteurs peut améliorer l'activité enzymatique.</p>
+  </div>
+
+  <!-- ÉTAPE 4 -->
+  <div class="card">
+    <h3><i class="ti ti-wheat" style="color:var(--purple)"></i> Étape 4 — Explorer une hypersensibilité au gluten non cœliaque</h3>
+    <p style="font-size:.85rem;color:var(--gray-text);margin-bottom:.7rem">Distincte de la maladie cœliaque (pas d'auto-anticorps, pas d'atrophie villositaire) et distincte de l'intolérance aux fructanes du blé. Entité encore mal comprise mais reconnue cliniquement.</p>
+    <div class="g2">
+      <div style="background:var(--amber-l);border:1px solid var(--amber-m);border-radius:var(--radius-sm);padding:.8rem">
+        <p style="font-size:.82rem;font-weight:600;color:#633806;margin-bottom:.3rem">Intolérance aux fructanes du blé (FODMAPs)</p>
+        <p style="font-size:.82rem;color:#633806">Le pain au levain vrai est <em>bien toléré</em>. Seul le blé/seigle/orge non fermenté pose problème. Symptômes digestifs uniquement.</p>
+      </div>
+      <div style="background:var(--purple-l);border:1px solid #AFA9EC;border-radius:var(--radius-sm);padding:.8rem">
+        <p style="font-size:.82rem;font-weight:600;color:#3C3489;margin-bottom:.3rem">Hypersensibilité au gluten non cœliaque</p>
+        <p style="font-size:.82rem;color:#3C3489">Même le pain au levain déclenche des symptômes. Symptômes plus larges : fatigue, brouillard mental, douleurs articulaires en plus des symptômes digestifs.</p>
+      </div>
+    </div>
+    <div class="alert alert-danger" style="margin-top:.7rem"><i class="ti ti-urgent"></i><span><strong>Important :</strong> ne jamais exclure le gluten avant d'avoir réalisé la sérologie cœliaque — l'éviction préalable fausse le diagnostic de maladie cœliaque définitivement.</span></div>
+  </div>
+
+  <!-- ÉTAPE 5 -->
+  <div class="card">
+    <h3><i class="ti ti-stethoscope" style="color:var(--red)"></i> Étape 5 — Explorer les causes organiques avec le gastro-entérologue</h3>
+    <p style="font-size:.85rem;color:var(--gray-text);margin-bottom:.7rem">Certaines pathologies organiques mimant un SII réfractaire nécessitent un bilan spécialisé.</p>
+    <div class="g3">
+      <div style="background:var(--gray-bg);border-radius:var(--radius-sm);padding:.8rem;border:1px solid var(--gray-border)">
+        <p style="font-size:.82rem;font-weight:600;margin-bottom:.3rem;color:var(--dark)">Malabsorption des acides biliaires</p>
+        <p style="font-size:.82rem;color:var(--gray-text)">Les acides biliaires non absorbés dans l'intestin grêle arrivent en excès dans le côlon et accélèrent le transit. Cause fréquente de diarrhée chronique résistante, surtout après ablation de la vésicule biliaire. Diagnostic : test SeHCAT ou essai thérapeutique avec chélateurs.</p>
+      </div>
+      <div style="background:var(--gray-bg);border-radius:var(--radius-sm);padding:.8rem;border:1px solid var(--gray-border)">
+        <p style="font-size:.82rem;font-weight:600;margin-bottom:.3rem;color:var(--dark)">Dyssynergie recto-sphinctérienne</p>
+        <p style="font-size:.82rem;color:var(--gray-text)">Lors de la défécation, le sphincter anal se contracte au lieu de se relâcher — blocage fonctionnel. Cause de constipation sévère résistante à tous les régimes. Diagnostic : manométrie ano-rectale. Traitement : biofeedback périnéal spécialisé.</p>
+      </div>
+      <div style="background:var(--gray-bg);border-radius:var(--radius-sm);padding:.8rem;border:1px solid var(--gray-border)">
+        <p style="font-size:.82rem;font-weight:600;margin-bottom:.3rem;color:var(--dark)">Insuffisance pancréatique exocrine</p>
+        <p style="font-size:.82rem;color:var(--gray-text)">Déficit en enzymes pancréatiques digestives → malabsorption des graisses → diarrhée graisseuse, selles flottantes, perte de poids. Diagnostic : élastase fécale (analyse de selles). Traitement : extraits pancréatiques avant chaque repas.</p>
+      </div>
+    </div>
+    <div class="tbl-wrap" style="margin-top:.7rem">
+      <table class="tbl-red">
+        <thead><tr><th>Bilan à demander au médecin</th><th>Objectif</th></tr></thead>
+        <tbody>
+          <tr><td>Calprotectine fécale</td><td>Différencier SII d'une inflammation intestinale (MICI)</td></tr>
+          <tr><td>Élastase fécale</td><td>Dépister une insuffisance pancréatique exocrine</td></tr>
+          <tr><td>TSH</td><td>Éliminer une hypothyroïdie (aggrave transit et SIBO)</td></tr>
+          <tr><td>Manométrie ano-rectale</td><td>Constipation sévère résistante — dyssynergie ?</td></tr>
+          <tr><td>Coloscopie (si >50 ans)</td><td>Éliminer pathologie organique colique</td></tr>
+        </tbody>
+      </table>
+    </div>
+  </div>
+
+  <!-- ÉTAPE 6 -->
+  <div class="card">
+    <h3><i class="ti ti-brain" style="color:var(--green)"></i> Étape 6 — Renforcer la prise en charge de l'axe cerveau-intestin</h3>
+    <p style="font-size:.85rem;color:var(--gray-text);margin-bottom:.7rem">Ce n'est pas un "plan B" de consolation — c'est une thérapeutique à part entière avec un niveau de preuve solide, à proposer en parallèle du bilan médical.</p>
+    <div class="g2">
+      <div style="background:var(--green-l);border:1px solid var(--green-m);border-radius:var(--radius-sm);padding:.8rem">
+        <p style="font-size:.82rem;font-weight:600;color:#27500A;margin-bottom:.3rem">TCC — Thérapies cognitivo-comportementales</p>
+        <p style="font-size:.82rem;color:#27500A">Travaillent sur l'hypervigilance aux symptômes intestinaux, la catastrophisation et les comportements d'évitement. Efficaces chez 50 à 60 % des patients réfractaires. En France : psychologue spécialisé ou programme en ligne (Cobalt thérapies).</p>
+      </div>
+      <div style="background:var(--purple-l);border:1px solid #AFA9EC;border-radius:var(--radius-sm);padding:.8rem">
+        <p style="font-size:.82rem;font-weight:600;color:#3C3489;margin-bottom:.3rem">Gut-directed hypnotherapy</p>
+        <p style="font-size:.82rem;color:#3C3489">Protocole de Manchester — 7 séances. Sous hypnose légère, suggestions centrées sur le calme intestinal. Réduit significativement la douleur viscérale. Niveau de preuve élevé. En France : chercher via la SFHTB (Société Française d'Hypnose Thérapeutique et Biomédicale).</p>
+      </div>
+      <div style="background:var(--teal-l);border:1px solid var(--teal-m);border-radius:var(--radius-sm);padding:.8rem">
+        <p style="font-size:.82rem;font-weight:600;color:#085041;margin-bottom:.3rem">Mindfulness — pleine conscience</p>
+        <p style="font-size:.82rem;color:#085041">Programmes MBSR sur 8 semaines — réduction des symptômes digestifs et de l'anxiété. Mécanisme : ↓ activation du système nerveux sympathique et de la réactivité à la douleur viscérale. Accessible via apps (Petit Bambou, programme douleur).</p>
+      </div>
+      <div style="background:var(--amber-l);border:1px solid var(--amber-m);border-radius:var(--radius-sm);padding:.8rem">
+        <p style="font-size:.82rem;font-weight:600;color:#633806;margin-bottom:.3rem">Antidépresseurs à faibles doses</p>
+        <p style="font-size:.82rem;color:#633806">Utilisés non pour la dépression mais pour moduler la douleur viscérale. Tricycliques (amitriptyline 10–25 mg/soir) → SII-D. ISRS → SII-C. Prescription médicale obligatoire — à discuter avec le médecin traitant.</p>
+      </div>
+    </div>
+  </div>
+
+  <!-- ARBRE DÉCISIONNEL -->
+  <div class="card" style="border-left:4px solid var(--blue);border-radius:0 var(--radius) var(--radius) 0">
+    <h3><i class="ti ti-git-branch" style="color:var(--blue)"></i> Arbre décisionnel — ordre logique de la démarche</h3>
+    <div style="border-left:2px solid var(--blue-m);padding-left:1rem;margin-top:.7rem">
+      <div style="position:relative;margin-bottom:.7rem"><div style="position:absolute;left:-1.35rem;top:5px;width:9px;height:9px;border-radius:50%;background:var(--blue);border:2px solid #fff"></div><div style="font-size:.85rem;font-weight:600;color:#0C447C">Échec à 6 semaines</div><div style="font-size:.82rem;color:var(--gray-text)">Vérifier le journal alimentaire, identifier les erreurs cachées (oignon, faux levain, médicaments)</div></div>
+      <div style="position:relative;margin-bottom:.7rem"><div style="position:absolute;left:-1.35rem;top:5px;width:9px;height:9px;border-radius:50%;background:var(--blue);border:2px solid #fff"></div><div style="font-size:.85rem;font-weight:600;color:#0C447C">Observance confirmée → bilan biologique de 1re intention</div><div style="font-size:.82rem;color:var(--gray-text)">Dosage DAO sérique · TSH · calprotectine fécale · élastase fécale</div></div>
+      <div style="position:relative;margin-bottom:.7rem"><div style="position:absolute;left:-1.35rem;top:5px;width:9px;height:9px;border-radius:50%;background:var(--blue);border:2px solid #fff"></div><div style="font-size:.85rem;font-weight:600;color:#0C447C">Orientation gastro-entérologue</div><div style="font-size:.82rem;color:var(--gray-text)">Test respiratoire SIBO · manométrie si constipation sévère · coloscopie si >50 ans ou nouveaux signes</div></div>
+      <div style="position:relative;margin-bottom:.7rem"><div style="position:absolute;left:-1.35rem;top:5px;width:9px;height:9px;border-radius:50%;background:var(--blue);border:2px solid #fff"></div><div style="font-size:.85rem;font-weight:600;color:#0C447C">En parallèle — axe cerveau-intestin</div><div style="font-size:.82rem;color:var(--gray-text)">TCC ou hypnothérapie intestinale · discussion antidépresseur faible dose avec médecin traitant</div></div>
+      <div style="position:relative"><div style="position:absolute;left:-1.35rem;top:5px;width:9px;height:9px;border-radius:50%;background:var(--amber);border:2px solid #fff"></div><div style="font-size:.85rem;font-weight:600;color:var(--amber)">Si toutes les pistes épuisées</div><div style="font-size:.82rem;color:var(--gray-text)">Révision complète du diagnostic SII avec le gastro-entérologue référent — envisager une pathologie non identifiée</div></div>
+    </div>
+  </div>
 </div>
 
 <!-- ════════ IDÉES REÇUES ════════ -->
@@ -808,6 +1116,140 @@ lex.forEach(([letter,terms])=>{
   });
   ll.appendChild(card);
 });
+</script>
+
+<script>
+// ── Base de données aliments FODMAPs ──────────────────────────────────────────
+const alimData=[
+  {cat:'cereales',name:'Pain au levain (vrai, 12h+)',portion:'2 tranches (80g)',level:'faible',fodmaps:'Fructanes très réduits',note:'La fermentation longue dégrade les fructanes du blé. Vérifier l\'absence de levure ajoutée.'},
+  {cat:'cereales',name:'Pain de blé classique',portion:'1 tranche (35g)',level:'élevé',fodmaps:'Fructanes (blé)',note:'Dès 2 tranches → charge fermentescible significative. Aliment test fructanes-blé en phase 2.'},
+  {cat:'cereales',name:'Pain de seigle',portion:'1 tranche (30g)',level:'élevé',fodmaps:'Fructanes (seigle)',note:'Encore plus concentré en fructanes que le blé.'},
+  {cat:'cereales',name:'Pain de riz / millet',portion:'2 tranches (70g)',level:'faible',fodmaps:'Aucun',note:'Alternative sûre en phase 1. Vérifier l\'absence de blé dans les ingrédients cachés.'},
+  {cat:'cereales',name:'Pâtes de blé',portion:'180g cuit',level:'élevé',fodmaps:'Fructanes (blé)',note:'Remplacer par pâtes de riz ou de maïs en phase 1.'},
+  {cat:'cereales',name:'Pâtes de riz / maïs',portion:'180g cuit',level:'faible',fodmaps:'Aucun',note:'Excellente alternative. Surveiller les mélanges avec blé sur l\'étiquette.'},
+  {cat:'cereales',name:'Riz blanc cuit',portion:'180g',level:'faible',fodmaps:'Aucun',note:'Aliment de référence de la phase 1. Toutes variétés tolérées.'},
+  {cat:'cereales',name:'Riz complet cuit',portion:'180g',level:'faible',fodmaps:'Aucun',note:'Bien toléré. Peut légèrement irriter en cas de SII-D (fibres insolubles).'},
+  {cat:'cereales',name:'Quinoa cuit',portion:'180g',level:'faible',fodmaps:'Aucun',note:'Excellente source protéique végétale sans FODMAPs — idéal pour les végétariens en phase 1.'},
+  {cat:'cereales',name:'Flocons d\'avoine',portion:'52g (½ tasse)',level:'faible',fodmaps:'Fructanes très faibles',note:'Bien tolérés à dose normale. Au-delà de 100g → fructanes en quantité croissante.'},
+  {cat:'cereales',name:'Son de blé',portion:'2 c.s. (13g)',level:'élevé',fodmaps:'Fructanes (blé)',note:'Double effet irritant : fructanes + fibres insolubles. Éviter dans le SII-D.'},
+  {cat:'cereales',name:'Couscous de blé',portion:'180g cuit',level:'élevé',fodmaps:'Fructanes (blé)',note:'Remplacer par quinoa ou millet en phase 1.'},
+  {cat:'cereales',name:'Maïs (grains / épi)',portion:'½ épi ou 75g',level:'faible',fodmaps:'Polyols très faibles',note:'Bien toléré à portion normale. Maïs soufflé nature sans beurre = OK.'},
+  {cat:'cereales',name:'Millet cuit',portion:'180g',level:'faible',fodmaps:'Aucun',note:'Céréale très bien tolérée, riche en magnésium. Méconnue et très utile en phase 1.'},
+  {cat:'cereales',name:'Sarrasin cuit',portion:'180g',level:'faible',fodmaps:'Aucun',note:'Sans gluten et sans FODMAPs significatifs. Riche en protéines végétales.'},
+  {cat:'legumes',name:'Oignon (cru ou cuit)',portion:'Toute quantité',level:'élevé',fodmaps:'Fructanes',note:'L\'une des sources les plus concentrées. Même cuit, la charge reste très élevée. Remplacer par ciboulette ou huile infusée.'},
+  {cat:'legumes',name:'Ail',portion:'Toute quantité',level:'élevé',fodmaps:'Fructanes',note:'Concentration extrême. L\'huile infusée à l\'ail sans morceaux est tolérée car les fructanes ne passent pas dans l\'huile.'},
+  {cat:'legumes',name:'Poireau (blanc)',portion:'Toute quantité',level:'élevé',fodmaps:'Fructanes',note:'La partie verte seule (< 54g) est acceptable. Le blanc est trop concentré.'},
+  {cat:'legumes',name:'Échalote',portion:'Toute quantité',level:'élevé',fodmaps:'Fructanes',note:'Aussi concentrée que l\'oignon. À éviter complètement en phase 1.'},
+  {cat:'legumes',name:'Chou-fleur',portion:'> 75g',level:'élevé',fodmaps:'Polyols (mannitol) + Fructanes',note:'Double charge. Très fermentescible même en petite quantité pour les patients sensibles.'},
+  {cat:'legumes',name:'Brocoli (fleurons)',portion:'75g max',level:'variable',fodmaps:'Fructanes + GOS',note:'Toléré à 75g (½ tasse). Au-delà → charge significative. La tige est mieux tolérée que les fleurons.'},
+  {cat:'legumes',name:'Chou de Bruxelles',portion:'Toute quantité',level:'élevé',fodmaps:'Fructanes + GOS',note:'L\'un des légumes les plus fermentescibles. À éviter totalement en phase 1.'},
+  {cat:'legumes',name:'Asperge',portion:'4 tiges max',level:'élevé',fodmaps:'Fructanes',note:'4 tiges ou moins sont acceptables. Au-delà la charge en fructanes augmente rapidement.'},
+  {cat:'legumes',name:'Artichaut',portion:'Toute quantité',level:'élevé',fodmaps:'Fructanes (inuline) + GOS',note:'Extrêmement riche en inuline (fructanes longue chaîne). À éviter totalement.'},
+  {cat:'legumes',name:'Champignons de Paris',portion:'75g max',level:'élevé',fodmaps:'Polyols (mannitol)',note:'Aliment test de la réintroduction polyols-mannitol. Variable selon les patients.'},
+  {cat:'legumes',name:'Carotte',portion:'1 grande (75g)',level:'faible',fodmaps:'Aucun',note:'Excellente base de la phase 1. Crue ou cuite, très bien tolérée sans limite.'},
+  {cat:'legumes',name:'Courgette',portion:'65g (½ petite)',level:'faible',fodmaps:'Aucun',note:'Bien tolérée à dose normale. Au-delà de 150g → polyols en quantité.'},
+  {cat:'legumes',name:'Poivron rouge / jaune',portion:'52g (½ poivron)',level:'faible',fodmaps:'Fructose faible',note:'Bien toléré à portion normale. Poivron vert légèrement plus fermentescible.'},
+  {cat:'legumes',name:'Tomate',portion:'1 tomate (65g)',level:'faible',fodmaps:'Fructose faible',note:'Bien tolérée à portion normale. Tomates cerise en grande quantité = charge croissante.'},
+  {cat:'legumes',name:'Épinard cuit',portion:'75g',level:'faible',fodmaps:'Aucun significatif',note:'Très bien toléré. Riche en fer et magnésium — excellent aliment de phase 1.'},
+  {cat:'legumes',name:'Laitue / salade verte',portion:'Libre',level:'faible',fodmaps:'Aucun',note:'Toutes variétés bien tolérées sans limite de portion.'},
+  {cat:'legumes',name:'Concombre',portion:'Libre',level:'faible',fodmaps:'Aucun',note:'Très bien toléré. Idéal pour compléter les assiettes en phase 1.'},
+  {cat:'legumes',name:'Aubergine',portion:'180g',level:'faible',fodmaps:'Aucun significatif',note:'Bien tolérée. La cuisson améliore encore la tolérance digestive.'},
+  {cat:'legumes',name:'Céleri branche',portion:'> 20g',level:'élevé',fodmaps:'Polyols (mannitol) + Fructanes',note:'Même en petite quantité peut être problématique. À éviter en phase 1.'},
+  {cat:'legumes',name:'Betterave',portion:'> 30g',level:'élevé',fodmaps:'Fructanes + GOS',note:'Riche en FODMAPs dès 30g (2 rondelles). À éviter en phase 1.'},
+  {cat:'legumes',name:'Petits pois',portion:'> 30g',level:'élevé',fodmaps:'GOS + Fructanes',note:'Légumineuse de fait — très fermentescible malgré leur apparence de légume frais.'},
+  {cat:'legumes',name:'Patate douce',portion:'70g max (½ moyenne)',level:'variable',fodmaps:'Polyols (mannitol)',note:'Tolérée à 70g. Au-delà → charge en mannitol significative.'},
+  {cat:'legumes',name:'Pomme de terre',portion:'1 grande (180g)',level:'faible',fodmaps:'Aucun',note:'Très bien tolérée toutes préparations (sauf avec oignon/ail/crème).'},
+  {cat:'legumes',name:'Maïs doux en conserve',portion:'½ épi (75g)',level:'faible',fodmaps:'Polyols faibles',note:'Toléré à portion normale. Bien rincer si en conserve.'},
+  {cat:'fruits',name:'Pomme',portion:'Toute quantité',level:'élevé',fodmaps:'Fructose + Polyols (sorbitol)',note:'Double charge FODMAPs. L\'une des sources les plus problématiques. Même la compote reste élevée.'},
+  {cat:'fruits',name:'Poire',portion:'Toute quantité',level:'élevé',fodmaps:'Fructose + Polyols (sorbitol)',note:'Encore plus concentrée que la pomme. À éviter totalement en phase 1.'},
+  {cat:'fruits',name:'Mangue',portion:'40g max',level:'élevé',fodmaps:'Fructose libre',note:'Très riche en fructose libre. Tolérée à 40g max (quelques morceaux).'},
+  {cat:'fruits',name:'Cerise',portion:'> 3 cerises',level:'élevé',fodmaps:'Polyols (sorbitol)',note:'Concentration très élevée en sorbitol. Même 3 cerises peuvent déclencher des symptômes.'},
+  {cat:'fruits',name:'Pêche, nectarine, prune',portion:'1 petite',level:'élevé',fodmaps:'Polyols (sorbitol) + Fructose',note:'Tous les fruits à noyau sont riches en sorbitol. À éviter en phase 1.'},
+  {cat:'fruits',name:'Abricot',portion:'> 1 abricot',level:'élevé',fodmaps:'Polyols (sorbitol)',note:'Frais comme séché — très concentré en sorbitol. Les fruits secs sont encore plus chargés.'},
+  {cat:'fruits',name:'Pastèque',portion:'> 150g',level:'élevé',fodmaps:'Fructose + Polyols (mannitol)',note:'Malgré sa teneur en eau, riche en fructose libre et mannitol. À éviter en phase 1.'},
+  {cat:'fruits',name:'Banane mûre',portion:'1 moyenne (100g)',level:'faible',fodmaps:'Fructose faible',note:'Bien tolérée à maturité normale. Banane très mûre (tâches brunes) → légèrement plus de fructose libre.'},
+  {cat:'fruits',name:'Fraise',portion:'10 fraises (150g)',level:'faible',fodmaps:'Aucun significatif',note:'Excellent fruit de la phase 1. Bien tolérée en grande quantité.'},
+  {cat:'fruits',name:'Orange',portion:'1 moyenne (130g)',level:'faible',fodmaps:'Fructose faible',note:'Bien tolérée à dose normale. Jus = plus concentré → limiter à 125mL.'},
+  {cat:'fruits',name:'Mandarine / clémentine',portion:'2 petites (120g)',level:'faible',fodmaps:'Fructose faible',note:'Bien tolérée. Pratique pour les collations en phase 1.'},
+  {cat:'fruits',name:'Kiwi',portion:'2 kiwis (150g)',level:'faible',fodmaps:'Aucun significatif',note:'Excellent choix — riche en vitamine C et fibres solubles bénéfiques pour le SII-C.'},
+  {cat:'fruits',name:'Raisin',portion:'1 grappe (150g)',level:'faible',fodmaps:'Fructose faible',note:'Bien toléré à dose normale. Raisin sec en grande quantité → plus concentré.'},
+  {cat:'fruits',name:'Ananas',portion:'1 tranche (140g)',level:'faible',fodmaps:'Aucun significatif',note:'Bien toléré. Contient de la bromélaïne (enzyme digestive naturelle).'},
+  {cat:'fruits',name:'Citron / lime (jus)',portion:'20g',level:'faible',fodmaps:'Aucun',note:'Excellent condiment en phase 1 — remplace le vinaigre balsamique.'},
+  {cat:'fruits',name:'Framboises',portion:'30 framboises (60g)',level:'faible',fodmaps:'Aucun significatif',note:'Bien tolérées. Riches en fibres solubles bénéfiques.'},
+  {cat:'fruits',name:'Myrtilles',portion:'28g max (2 c.s.)',level:'variable',fodmaps:'Polyols (sorbitol)',note:'Tolérées à très petite dose. Au-delà de 30g → charge en sorbitol croissante.'},
+  {cat:'fruits',name:'Avocat',portion:'¼ avocat (30g)',level:'variable',fodmaps:'Polyols (sorbitol)',note:'Aliment test sorbitol en phase 2. Riche en bons lipides — intérêt nutritionnel élevé malgré les FODMAPs.'},
+  {cat:'fruits',name:'Melon (cantaloup)',portion:'120g max',level:'variable',fodmaps:'Fructose + Polyols (mannitol)',note:'Toléré à < 120g. Au-delà → charge élevée. Melon d\'eau encore plus problématique.'},
+  {cat:'laitages',name:'Lait de vache (entier, ½ écrémé, écrémé)',portion:'125mL',level:'élevé',fodmaps:'Lactose (4,7g/100mL)',note:'Aliment test du groupe lactose en phase 2. Teneur identique quelle que soit la teneur en MG.'},
+  {cat:'laitages',name:'Lait sans lactose',portion:'Libre',level:'faible',fodmaps:'Lactose hydrolysé (< 0,1g)',note:'Le lactose est pré-digéré par la lactase ajoutée. Substitut direct parfait.'},
+  {cat:'laitages',name:'Lait de riz',portion:'250mL',level:'faible',fodmaps:'Aucun',note:'Très bien toléré. Faible en protéines — à compenser si c\'est la source principale.'},
+  {cat:'laitages',name:'Lait d\'amande non concentré',portion:'250mL',level:'faible',fodmaps:'Aucun',note:'Bien toléré. Vérifier l\'absence de carraghénanes et épaississants irritants.'},
+  {cat:'laitages',name:'Lait d\'avoine',portion:'250mL',level:'faible',fodmaps:'Fructanes très faibles',note:'Généralement bien toléré. Certains patients très sensibles aux fructanes réagissent.'},
+  {cat:'laitages',name:'Lait de soja (grains entiers)',portion:'Éviter',level:'élevé',fodmaps:'GOS',note:'Riche en GOS. Préférer le lait de soja à base de protéine isolée, mieux toléré.'},
+  {cat:'laitages',name:'Yaourt nature classique',portion:'180g',level:'variable',fodmaps:'Lactose réduit (1–2g/100g)',note:'La fermentation lactique dégrade partiellement le lactose. Souvent toléré même si le lait ne l\'est pas.'},
+  {cat:'laitages',name:'Yaourt grec',portion:'170g',level:'variable',fodmaps:'Lactose modéré (3–4g)',note:'Plus concentré que le yaourt classique. À tester individuellement en phase 2.'},
+  {cat:'laitages',name:'Fromage blanc / ricotta',portion:'120g',level:'élevé',fodmaps:'Lactose (3–4g/100g)',note:'Fromage frais = teneur en lactose élevée. À remplacer par fromages à pâte dure.'},
+  {cat:'laitages',name:'Fromages à pâte dure (parmesan, cheddar, emmental, gruyère)',portion:'40g',level:'faible',fodmaps:'Lactose quasi nul (< 0,1g)',note:'L\'affinage élimine quasi totalement le lactose. Aliments de choix en phase 1.'},
+  {cat:'laitages',name:'Camembert, brie',portion:'40g',level:'faible',fodmaps:'Lactose quasi nul',note:'L\'affinage a réduit le lactose. Généralement bien toléré malgré la texture crémeuse.'},
+  {cat:'laitages',name:'Crème fraîche',portion:'2 c.s. (40mL)',level:'variable',fodmaps:'Lactose modéré',note:'Tolérée en petite quantité. Remplacer par crème de coco ou crème sans lactose en phase 1.'},
+  {cat:'proteines',name:'Viande (bœuf, poulet, porc, agneau)',portion:'Libre',level:'faible',fodmaps:'Aucun',note:'Toutes les viandes sans marinade sont pauvres en FODMAPs. Attention aux marinades à base d\'oignon/ail.'},
+  {cat:'proteines',name:'Poisson et fruits de mer',portion:'Libre',level:'faible',fodmaps:'Aucun',note:'Tous les poissons frais sont exempts de FODMAPs. Attention aux préparations panées (blé) ou marinées.'},
+  {cat:'proteines',name:'Œufs',portion:'2 œufs',level:'faible',fodmaps:'Aucun',note:'Aliment de base de la phase 1. Toutes les cuissons sont acceptées.'},
+  {cat:'proteines',name:'Lentilles (en conserve, bien rincées)',portion:'46g (3 c.s.)',level:'variable',fodmaps:'GOS faibles après rinçage',note:'Le rinçage abondant élimine ~40% des GOS. Tolérées en petite portion chez la plupart des patients.'},
+  {cat:'proteines',name:'Pois chiches (en conserve, rincés)',portion:'42g max',level:'variable',fodmaps:'GOS modérés',note:'Tolérés en très petite portion après rinçage. Souvent moins bien tolérés que les lentilles.'},
+  {cat:'proteines',name:'Haricots rouges, blancs, noirs',portion:'Toute quantité',level:'élevé',fodmaps:'GOS élevés',note:'Les haricots sont les légumineuses les plus fermentescibles. Même rincés, restent difficiles.'},
+  {cat:'proteines',name:'Tofu ferme',portion:'170g',level:'faible',fodmaps:'GOS très faibles',note:'Le processus de fabrication élimine la plupart des GOS. Excellente alternative aux légumineuses.'},
+  {cat:'proteines',name:'Tempeh',portion:'100g',level:'faible',fodmaps:'GOS très faibles',note:'La fermentation dégrade les GOS. Très bien toléré — bonne source de protéines et vitamines B.'},
+  {cat:'proteines',name:'Amandes',portion:'10 amandes (12g)',level:'faible',fodmaps:'GOS très faibles',note:'Tolérées à 10 amandes max. Au-delà → charge en GOS croissante.'},
+  {cat:'proteines',name:'Noix de cajou',portion:'> 10 noix',level:'élevé',fodmaps:'GOS + Fructanes',note:'Concentration élevée en FODMAPs même en petite quantité. À éviter en phase 1.'},
+  {cat:'proteines',name:'Noix de macadamia',portion:'20 noix (40g)',level:'faible',fodmaps:'Aucun significatif',note:'L\'une des meilleures noix pour le SII. Pauvre en FODMAPs et riche en bons lipides.'},
+  {cat:'proteines',name:'Noix classiques (cerneaux)',portion:'10 moitiés (30g)',level:'faible',fodmaps:'Aucun significatif',note:'Bien tolérées à dose normale. Riches en oméga-3.'},
+  {cat:'proteines',name:'Graines de chia',portion:'2 c.s. (24g)',level:'faible',fodmaps:'Aucun',note:'Excellentes fibres solubles — très bien tolérées. Bénéfiques pour le SII-C.'},
+  {cat:'proteines',name:'Graines de lin broyées',portion:'1 c.s. (14g)',level:'faible',fodmaps:'Aucun',note:'Fibres solubles et phytoestrogènes. Idéales pour régulariser le transit dans le SII-C.'},
+  {cat:'condiments',name:'Oignon en poudre / déshydraté',portion:'Toute quantité',level:'élevé',fodmaps:'Fructanes concentrés',note:'Encore plus concentré que l\'oignon frais. Présent dans la plupart des mélanges d\'épices et assaisonnements industriels.'},
+  {cat:'condiments',name:'Ail en poudre',portion:'Toute quantité',level:'élevé',fodmaps:'Fructanes concentrés',note:'Présent partout dans les mélanges d\'épices industriels. Lire toutes les étiquettes.'},
+  {cat:'condiments',name:'Huile infusée à l\'ail (sans morceaux)',portion:'Libre',level:'faible',fodmaps:'Aucun (FODMAPs non solubles dans l\'huile)',note:'Les fructanes de l\'ail ne sont pas liposolubles. L\'huile peut être parfumée à l\'ail sans aucun risque.'},
+  {cat:'condiments',name:'Ciboulette',portion:'Libre',level:'faible',fodmaps:'Aucun',note:'Excellent substitut aromatique de l\'oignon et de l\'ail. Utilisable sans aucune restriction.'},
+  {cat:'condiments',name:'Miel',portion:'> 1 c.c.',level:'élevé',fodmaps:'Fructose libre',note:'Aliment test du groupe fructose. 1 c.c. = dose de test J1 en phase 2.'},
+  {cat:'condiments',name:'Sirop d\'agave',portion:'Toute quantité',level:'élevé',fodmaps:'Fructose libre (70–90%)',note:'Le plus concentré en fructose de tous les sucrants. Interdit en phase 1.'},
+  {cat:'condiments',name:'Sirop d\'érable',portion:'2 c.s. (50mL)',level:'faible',fodmaps:'Sucrose (glucose + fructose 1:1)',note:'Bien toléré car fructose en proportion égale au glucose. Excellent substitut du miel.'},
+  {cat:'condiments',name:'Sucre blanc (saccharose)',portion:'2 c.c. (8g)',level:'faible',fodmaps:'Sucrose (glucose + fructose 1:1)',note:'Bien toléré pour la même raison que le sirop d\'érable.'},
+  {cat:'condiments',name:'Édulcorants polyols (sorbitol E420, xylitol, mannitol E421)',portion:'Toute quantité',level:'élevé',fodmaps:'Polyols (effet laxatif)',note:'Présents dans quasi tous les chewing-gums, bonbons sans sucre et certains médicaments. À éliminer totalement.'},
+  {cat:'condiments',name:'Sauce soja (tamari sans blé)',portion:'2 c.s.',level:'faible',fodmaps:'Aucun significatif',note:'Le tamari sans blé est sans FODMAPs. La sauce soja classique contient du blé — préférer sans gluten.'},
+  {cat:'condiments',name:'Moutarde nature',portion:'1 c.s.',level:'faible',fodmaps:'Aucun significatif',note:'Bien tolérée. Vérifier l\'absence d\'oignon ou ail dans les moutardes aromatisées.'},
+  {cat:'boissons',name:'Eau plate',portion:'Libre',level:'faible',fodmaps:'Aucun',note:'Référence. 1,5 à 2L/jour recommandé dans le SII.'},
+  {cat:'boissons',name:'Eau gazeuse / pétillante',portion:'Limiter',level:'variable',fodmaps:'CO₂ (gaz)',note:'Pas de FODMAPs mais les bulles augmentent les ballonnements et l\'aérophagie. À éviter ou limiter fortement.'},
+  {cat:'boissons',name:'Café (expresso)',portion:'1–2 tasses/jour',level:'variable',fodmaps:'Caféine (stimulant)',note:'Pas de FODMAPs mais la caféine stimule le péristaltisme et peut aggraver le SII-D. Jamais à jeun.'},
+  {cat:'boissons',name:'Thé (infusion < 3 min)',portion:'1–2 tasses/jour',level:'faible',fodmaps:'Fructanes très faibles',note:'Infusion courte = peu de fructanes libérés. Infusion longue → charge en fructanes croissante.'},
+  {cat:'boissons',name:'Tisane de menthe poivrée',portion:'Libre',level:'faible',fodmaps:'Aucun significatif',note:'Particulièrement intéressante dans le SII : effet antispasmodique intestinal documenté.'},
+  {cat:'boissons',name:'Jus d\'orange pressé',portion:'125mL max',level:'faible',fodmaps:'Fructose faible',note:'Toléré à 125mL. Au-delà la charge en fructose augmente rapidement.'},
+  {cat:'boissons',name:'Jus de pomme',portion:'Toute quantité',level:'élevé',fodmaps:'Fructose + Sorbitol',note:'L\'un des jus les plus chargés en FODMAPs. À éviter totalement en phase 1.'},
+  {cat:'boissons',name:'Vin rouge sec',portion:'1 verre (150mL)',level:'variable',fodmaps:'Polyols faibles, alcool',note:'L\'alcool est un irritant intestinal indépendant des FODMAPs. Le vin rouge sec contient peu de fructose.'},
+  {cat:'boissons',name:'Bière',portion:'Toute quantité',level:'élevé',fodmaps:'Fructanes (orge / gluten)',note:'Riche en fructanes d\'orge. La bière sans gluten est mieux tolérée mais l\'alcool reste un irritant.'},
+];
+
+const levelStyle={
+  'faible':{bg:'#EAF3DE',color:'#27500A',dot:'🟢'},
+  'élevé':{bg:'#FCEBEB',color:'#791F1F',dot:'🔴'},
+  'variable':{bg:'#FAEEDA',color:'#633806',dot:'⚫'},
+};
+
+function renderAlims(filter){
+  const tbody=document.getElementById('alim-body');
+  if(!tbody)return;
+  tbody.innerHTML='';
+  alimData.filter(a=>filter==='all'||a.cat===filter).forEach(a=>{
+    const s=levelStyle[a.level]||levelStyle['variable'];
+    const tr=document.createElement('tr');
+    tr.innerHTML='<td style="font-weight:500">'+a.name+'</td><td style="white-space:nowrap;font-size:.82rem">'+a.portion+'</td><td><span style="background:'+s.bg+';color:'+s.color+';padding:2px 8px;border-radius:10px;font-size:.76rem;font-weight:600;white-space:nowrap">'+s.dot+' '+a.level.charAt(0).toUpperCase()+a.level.slice(1)+'</span></td><td style="font-size:.8rem">'+a.fodmaps+'</td><td style="font-size:.78rem;color:#6B6B6B">'+a.note+'</td>';
+    tbody.appendChild(tr);
+  });
+}
+function filterAlim(cat,btn){
+  document.querySelectorAll('#alim-filters .filter-btn').forEach(b=>b.classList.remove('active'));
+  btn.classList.add('active');
+  renderAlims(cat);
+}
+renderAlims('all');
 </script>
 </body>
 </html>
