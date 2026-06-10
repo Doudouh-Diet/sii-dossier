@@ -650,17 +650,158 @@ footer{text-align:center;padding:2rem 1rem;font-size:.78rem;color:var(--gray-tex
 
   <!-- ORDRE DE RÉINTRODUCTION -->
   <div class="card">
-    <h3><i class="ti ti-sort-ascending" style="color:var(--teal)"></i> Ordre recommandé de réintroduction</h3>
-    <p style="font-size:.85rem;color:var(--gray-text);margin-bottom:.7rem">L'ordre n'est pas imposé mais certains groupes sont conseillés en premier car ils sont fréquemment bien tolérés — ce qui motive le patient à continuer. Les groupes les plus fermentescibles (GOS, fructanes oignon) sont testés plus tard.</p>
-    <div class="timeline">
-      <div class="tl-item"><div class="tl-title">1er — Lactose <span class="chip chip-green" style="font-size:.72rem;margin-left:5px">souvent bien toléré</span></div><div class="tl-body">Commence souvent bien → encourage le patient. Le yaourt fermenté est généralement toléré même si le lait ne l'est pas (lactose réduit par fermentation).</div></div>
-      <div class="tl-item"><div class="tl-title">2e — Fructose (miel)</div><div class="tl-body">Souvent bien toléré en petite quantité. La cuisson réduit la fermentescibilité. Permet de réintroduire certains fruits.</div></div>
-      <div class="tl-item"><div class="tl-title">3e — Polyols sorbitol (avocat) <span class="chip chip-green" style="font-size:.72rem;margin-left:5px">souvent bien toléré</span></div><div class="tl-body">Fréquemment bien toléré à dose normale. Permet de réintroduire avocat, fruits à noyau en petite quantité.</div></div>
-      <div class="tl-item"><div class="tl-title">4e — Polyols mannitol (champignons)</div><div class="tl-body">Tolérance variable. Important à tester car champignons présents dans de nombreux plats cuisinés.</div></div>
-      <div class="tl-item"><div class="tl-title">5e — Fructanes blé (pain de blé)</div><div class="tl-body">Souvent problématique mais seuil variable. Identifier la dose tolérable permet de garder du pain au quotidien.</div></div>
-      <div class="tl-item"><div class="tl-title">6e — GOS (lentilles) <span class="chip chip-amber" style="font-size:.72rem;margin-left:5px">souvent difficile</span></div><div class="tl-body">Les légumineuses sont fréquemment mal tolérées. Attention aux patients végétariens — source protéique majeure à préserver si possible.</div></div>
-      <div class="tl-item" style="padding-bottom:0"><div class="tl-title">7e — Fructanes oignon <span class="chip chip-red" style="font-size:.72rem;margin-left:5px">souvent mal toléré</span></div><div class="tl-body">Le plus fermentescible. Souvent mal toléré même en petite dose. Tester en dernier quand le patient est motivé et a déjà de bons résultats avec les autres groupes.</div></div>
+    <h3><i class="ti ti-sort-ascending" style="color:var(--teal)"></i> Tableau de réintroduction — aliments par groupe, ordre de priorité et protocole de test</h3>
+    <p style="font-size:.85rem;color:var(--gray-text);margin-bottom:.5rem">Chaque groupe contient plusieurs aliments à tester <strong>séparément</strong>. Commencer par l'aliment de référence du groupe. Entre chaque aliment testé : 2–3 jours de retour en élimination stricte. Entre chaque groupe : 3 jours minimum.</p>
+
+    <div class="alert alert-info" style="margin-bottom:.8rem"><i class="ti ti-info-circle"></i><span>Notation des symptômes : <strong>0</strong> = aucun · <strong>1–3</strong> = légers (tolérable) · <strong>4–6</strong> = modérés (seuil atteint) · <strong>7–10</strong> = sévères (stopper). Évaluer à 2h ET 24h après chaque test.</span></div>
+
+    <!-- GROUPE 1 : LACTOSE -->
+    <div style="margin-bottom:1.2rem">
+      <div style="display:flex;align-items:center;gap:10px;margin-bottom:.5rem;padding:.5rem .7rem;background:var(--blue-l);border-radius:var(--radius-sm);border-left:3px solid var(--blue)">
+        <span style="font-size:1rem;font-weight:700;color:var(--blue)">Groupe 1</span>
+        <span style="font-size:.9rem;font-weight:600;color:var(--dark)">LACTOSE</span>
+        <span class="chip chip-green" style="margin-left:auto">✓ Souvent bien toléré — commencer ici</span>
+      </div>
+      <p style="font-size:.8rem;color:var(--gray-text);margin-bottom:.5rem;padding-left:.3rem">Le yaourt peut être toléré même si le lait ne l'est pas (fermentation réduit le lactose). Tester chaque aliment séparément.</p>
+      <div class="tbl-wrap">
+        <table>
+          <thead><tr><th>Priorité</th><th>Aliment à tester</th><th>Jour 1</th><th>Jour 2</th><th>Jour 3</th><th>FODMAP</th><th>Note clinique</th></tr></thead>
+          <tbody>
+            <tr><td><span style="background:#185FA5;color:#fff;border-radius:50%;width:20px;height:20px;display:inline-flex;align-items:center;justify-content:center;font-size:.72rem;font-weight:700">1</span></td><td><strong>Lait demi-écrémé</strong><br><span style="font-size:.75rem;color:var(--gray-text)">aliment de référence du groupe</span></td><td>125 mL</td><td>250 mL</td><td>500 mL</td><td>Lactose 4,7g/100mL</td><td>Si toléré → les fromages à pâte dure le sont aussi. Si non → tester yaourt séparément.</td></tr>
+            <tr><td><span style="background:#185FA5;color:#fff;border-radius:50%;width:20px;height:20px;display:inline-flex;align-items:center;justify-content:center;font-size:.72rem;font-weight:700">2</span></td><td><strong>Yaourt nature classique</strong></td><td>100g</td><td>200g</td><td>300g</td><td>Lactose ~1–2g/100g</td><td>Fermentation partielle → souvent toléré même si lait non toléré.</td></tr>
+            <tr><td><span style="background:#185FA5;color:#fff;border-radius:50%;width:20px;height:20px;display:inline-flex;align-items:center;justify-content:center;font-size:.72rem;font-weight:700">3</span></td><td><strong>Fromage blanc / ricotta</strong></td><td>60g</td><td>120g</td><td>200g</td><td>Lactose ~3–4g/100g</td><td>Plus concentré que le yaourt. Tester après le yaourt.</td></tr>
+            <tr><td><span style="background:#185FA5;color:#fff;border-radius:50%;width:20px;height:20px;display:inline-flex;align-items:center;justify-content:center;font-size:.72rem;font-weight:700">4</span></td><td><strong>Crème fraîche</strong></td><td>30 mL (2 c.s.)</td><td>60 mL</td><td>100 mL</td><td>Lactose modéré</td><td>Tester si le patient utilise la crème en cuisine.</td></tr>
+          </tbody>
+        </table>
+      </div>
     </div>
+
+    <!-- GROUPE 2 : FRUCTOSE -->
+    <div style="margin-bottom:1.2rem">
+      <div style="display:flex;align-items:center;gap:10px;margin-bottom:.5rem;padding:.5rem .7rem;background:#E1F5EE;border-radius:var(--radius-sm);border-left:3px solid var(--teal)">
+        <span style="font-size:1rem;font-weight:700;color:var(--teal)">Groupe 2</span>
+        <span style="font-size:.9rem;font-weight:600;color:var(--dark)">FRUCTOSE LIBRE</span>
+        <span class="chip chip-teal" style="margin-left:auto">Souvent modéré — dépend de la dose</span>
+      </div>
+      <p style="font-size:.8rem;color:var(--gray-text);margin-bottom:.5rem;padding-left:.3rem">Le fructose en excès par rapport au glucose est le problème. Si glucose = fructose (saccharose), pas de problème. Seulement le fructose libre en excès pose souci.</p>
+      <div class="tbl-wrap">
+        <table>
+          <thead><tr><th>Priorité</th><th>Aliment à tester</th><th>Jour 1</th><th>Jour 2</th><th>Jour 3</th><th>FODMAP</th><th>Note clinique</th></tr></thead>
+          <tbody>
+            <tr><td><span style="background:#0F6E56;color:#fff;border-radius:50%;width:20px;height:20px;display:inline-flex;align-items:center;justify-content:center;font-size:.72rem;font-weight:700">1</span></td><td><strong>Miel</strong><br><span style="font-size:.75rem;color:var(--gray-text)">aliment de référence du groupe</span></td><td>1 c.c. (5g)</td><td>2 c.c. (10g)</td><td>4 c.c. (20g)</td><td>Fructose libre ~39g/100g</td><td>Source de fructose la plus concentrée. Si toléré → mangue et autres fruits en petite dose.</td></tr>
+            <tr><td><span style="background:#0F6E56;color:#fff;border-radius:50%;width:20px;height:20px;display:inline-flex;align-items:center;justify-content:center;font-size:.72rem;font-weight:700">2</span></td><td><strong>Mangue</strong></td><td>40g</td><td>80g</td><td>130g</td><td>Fructose libre</td><td>Fruit tropical très apprécié — bien tester pour élargir le choix de fruits.</td></tr>
+            <tr><td><span style="background:#0F6E56;color:#fff;border-radius:50%;width:20px;height:20px;display:inline-flex;align-items:center;justify-content:center;font-size:.72rem;font-weight:700">3</span></td><td><strong>Pomme (jus)</strong></td><td>60 mL</td><td>125 mL</td><td>250 mL</td><td>Fructose + Sorbitol</td><td>Double charge. Tester en dernier dans ce groupe. Le jus concentre les FODMAPs.</td></tr>
+          </tbody>
+        </table>
+      </div>
+    </div>
+
+    <!-- GROUPE 3 : POLYOLS SORBITOL -->
+    <div style="margin-bottom:1.2rem">
+      <div style="display:flex;align-items:center;gap:10px;margin-bottom:.5rem;padding:.5rem .7rem;background:var(--green-l);border-radius:var(--radius-sm);border-left:3px solid var(--green)">
+        <span style="font-size:1rem;font-weight:700;color:var(--green)">Groupe 3</span>
+        <span style="font-size:.9rem;font-weight:600;color:var(--dark)">POLYOLS — SORBITOL</span>
+        <span class="chip chip-green" style="margin-left:auto">✓ Fréquemment bien toléré</span>
+      </div>
+      <p style="font-size:.8rem;color:var(--gray-text);margin-bottom:.5rem;padding-left:.3rem">Le sorbitol est présent dans les fruits à noyau et certains légumes. Tester séparément du mannitol (groupe 4) — ce sont deux polyols distincts avec des seuils souvent différents.</p>
+      <div class="tbl-wrap">
+        <table>
+          <thead><tr><th>Priorité</th><th>Aliment à tester</th><th>Jour 1</th><th>Jour 2</th><th>Jour 3</th><th>FODMAP</th><th>Note clinique</th></tr></thead>
+          <tbody>
+            <tr><td><span style="background:#3B6D11;color:#fff;border-radius:50%;width:20px;height:20px;display:inline-flex;align-items:center;justify-content:center;font-size:.72rem;font-weight:700">1</span></td><td><strong>Avocat</strong><br><span style="font-size:.75rem;color:var(--gray-text)">aliment de référence du groupe</span></td><td>¼ avocat (30g)</td><td>½ avocat (60g)</td><td>1 avocat (120g)</td><td>Sorbitol</td><td>Aliment test Monash recommandé. Riche en bons lipides — intérêt nutritionnel majeur.</td></tr>
+            <tr><td><span style="background:#3B6D11;color:#fff;border-radius:50%;width:20px;height:20px;display:inline-flex;align-items:center;justify-content:center;font-size:.72rem;font-weight:700">2</span></td><td><strong>Pêche</strong></td><td>½ petite (50g)</td><td>1 petite (100g)</td><td>1 grosse (150g)</td><td>Sorbitol + Fructose</td><td>Double charge — tester après avoir validé l'avocat seul.</td></tr>
+            <tr><td><span style="background:#3B6D11;color:#fff;border-radius:50%;width:20px;height:20px;display:inline-flex;align-items:center;justify-content:center;font-size:.72rem;font-weight:700">3</span></td><td><strong>Cerise</strong></td><td>3 cerises</td><td>8 cerises</td><td>15 cerises</td><td>Sorbitol élevé</td><td>Très concentrée. Tester en dernier. Même une petite quantité peut déclencher des symptômes.</td></tr>
+            <tr><td><span style="background:#3B6D11;color:#fff;border-radius:50%;width:20px;height:20px;display:inline-flex;align-items:center;justify-content:center;font-size:.72rem;font-weight:700">4</span></td><td><strong>Myrtilles</strong></td><td>15g (1 c.s.)</td><td>30g (2 c.s.)</td><td>60g</td><td>Sorbitol modéré</td><td>Intéressant à tester — fruit riche en antioxydants, souvent bien toléré en petite dose.</td></tr>
+          </tbody>
+        </table>
+      </div>
+    </div>
+
+    <!-- GROUPE 4 : POLYOLS MANNITOL -->
+    <div style="margin-bottom:1.2rem">
+      <div style="display:flex;align-items:center;gap:10px;margin-bottom:.5rem;padding:.5rem .7rem;background:var(--amber-l);border-radius:var(--radius-sm);border-left:3px solid var(--amber)">
+        <span style="font-size:1rem;font-weight:700;color:var(--amber)">Groupe 4</span>
+        <span style="font-size:.9rem;font-weight:600;color:var(--dark)">POLYOLS — MANNITOL</span>
+        <span class="chip chip-amber" style="margin-left:auto">Tolérance variable selon les patients</span>
+      </div>
+      <p style="font-size:.8rem;color:var(--gray-text);margin-bottom:.5rem;padding-left:.3rem">Distinct du sorbitol — un patient peut tolérer le sorbitol mais pas le mannitol. Présent surtout dans les champignons et certains légumes.</p>
+      <div class="tbl-wrap">
+        <table>
+          <thead><tr><th>Priorité</th><th>Aliment à tester</th><th>Jour 1</th><th>Jour 2</th><th>Jour 3</th><th>FODMAP</th><th>Note clinique</th></tr></thead>
+          <tbody>
+            <tr><td><span style="background:#854F0B;color:#fff;border-radius:50%;width:20px;height:20px;display:inline-flex;align-items:center;justify-content:center;font-size:.72rem;font-weight:700">1</span></td><td><strong>Champignons de Paris cuits</strong><br><span style="font-size:.75rem;color:var(--gray-text)">aliment de référence du groupe</span></td><td>40g</td><td>75g</td><td>110g</td><td>Mannitol</td><td>Aliment test Monash recommandé. Présent dans de nombreux plats — important à connaître.</td></tr>
+            <tr><td><span style="background:#854F0B;color:#fff;border-radius:50%;width:20px;height:20px;display:inline-flex;align-items:center;justify-content:center;font-size:.72rem;font-weight:700">2</span></td><td><strong>Chou-fleur cuit</strong></td><td>40g</td><td>75g</td><td>100g</td><td>Mannitol + Fructanes</td><td>Double charge. Tester après champignons. Si non toléré ne pas conclure sur mannitol seul.</td></tr>
+            <tr><td><span style="background:#854F0B;color:#fff;border-radius:50%;width:20px;height:20px;display:inline-flex;align-items:center;justify-content:center;font-size:.72rem;font-weight:700">3</span></td><td><strong>Patate douce</strong></td><td>35g</td><td>70g</td><td>130g</td><td>Mannitol modéré</td><td>Aliment nutritionnellement intéressant. Souvent toléré jusqu'à 70g.</td></tr>
+          </tbody>
+        </table>
+      </div>
+    </div>
+
+    <!-- GROUPE 5 : FRUCTANES BLÉ -->
+    <div style="margin-bottom:1.2rem">
+      <div style="display:flex;align-items:center;gap:10px;margin-bottom:.5rem;padding:.5rem .7rem;background:var(--purple-l);border-radius:var(--radius-sm);border-left:3px solid var(--purple)">
+        <span style="font-size:1rem;font-weight:700;color:var(--purple)">Groupe 5</span>
+        <span style="font-size:.9rem;font-weight:600;color:var(--dark)">FRUCTANES — BLÉ</span>
+        <span class="chip chip-purple" style="margin-left:auto">Souvent problématique — seuil variable</span>
+      </div>
+      <p style="font-size:.8rem;color:var(--gray-text);margin-bottom:.5rem;padding-left:.3rem">Les fructanes du blé sont distincts des fructanes de l'oignon (groupe 7). Un patient peut tolérer le blé mais pas l'oignon. Tester ces deux groupes séparément est essentiel.</p>
+      <div class="tbl-wrap">
+        <table>
+          <thead><tr><th>Priorité</th><th>Aliment à tester</th><th>Jour 1</th><th>Jour 2</th><th>Jour 3</th><th>FODMAP</th><th>Note clinique</th></tr></thead>
+          <tbody>
+            <tr><td><span style="background:#534AB7;color:#fff;border-radius:50%;width:20px;height:20px;display:inline-flex;align-items:center;justify-content:center;font-size:.72rem;font-weight:700">1</span></td><td><strong>Pain de blé classique</strong><br><span style="font-size:.75rem;color:var(--gray-text)">aliment de référence du groupe</span></td><td>1 tranche (35g)</td><td>2 tranches (70g)</td><td>3 tranches (105g)</td><td>Fructanes blé</td><td>Aliment test Monash recommandé. Si 1 tranche tolérée → seuil entre J1 et J2.</td></tr>
+            <tr><td><span style="background:#534AB7;color:#fff;border-radius:50%;width:20px;height:20px;display:inline-flex;align-items:center;justify-content:center;font-size:.72rem;font-weight:700">2</span></td><td><strong>Pâtes de blé cuites</strong></td><td>90g</td><td>180g</td><td>260g</td><td>Fructanes blé</td><td>Cuisson al dente vs trop cuite : charge identique. Tester selon la consommation habituelle du patient.</td></tr>
+            <tr><td><span style="background:#534AB7;color:#fff;border-radius:50%;width:20px;height:20px;display:inline-flex;align-items:center;justify-content:center;font-size:.72rem;font-weight:700">3</span></td><td><strong>Flocons d'avoine</strong></td><td>30g</td><td>52g (½ tasse)</td><td>100g</td><td>Fructanes faibles</td><td>Moins concentré que le pain. Souvent toléré jusqu'à 52g — important pour le petit-déjeuner.</td></tr>
+            <tr><td><span style="background:#534AB7;color:#fff;border-radius:50%;width:20px;height:20px;display:inline-flex;align-items:center;justify-content:center;font-size:.72rem;font-weight:700">4</span></td><td><strong>Biscuits de blé (type sec)</strong></td><td>2 biscuits (15g)</td><td>4 biscuits (30g)</td><td>6 biscuits (45g)</td><td>Fructanes blé</td><td>Tester si le patient consomme des biscuits en collation.</td></tr>
+          </tbody>
+        </table>
+      </div>
+    </div>
+
+    <!-- GROUPE 6 : GOS -->
+    <div style="margin-bottom:1.2rem">
+      <div style="display:flex;align-items:center;gap:10px;margin-bottom:.5rem;padding:.5rem .7rem;background:var(--coral-l);border-radius:var(--radius-sm);border-left:3px solid var(--coral)">
+        <span style="font-size:1rem;font-weight:700;color:var(--coral)">Groupe 6</span>
+        <span style="font-size:.9rem;font-weight:600;color:var(--dark)">GOS — GALACTO-OLIGOSACCHARIDES</span>
+        <span class="chip chip-coral" style="margin-left:auto">Souvent difficile — attention végétariens</span>
+      </div>
+      <p style="font-size:.8rem;color:var(--gray-text);margin-bottom:.5rem;padding-left:.3rem">Les GOS sont présents dans les légumineuses. Rincer abondamment les légumineuses en conserve réduit les GOS de 40%. Tester d'abord les lentilles (moins concentrées que les pois chiches).</p>
+      <div class="tbl-wrap">
+        <table>
+          <thead><tr><th>Priorité</th><th>Aliment à tester</th><th>Jour 1</th><th>Jour 2</th><th>Jour 3</th><th>FODMAP</th><th>Note clinique</th></tr></thead>
+          <tbody>
+            <tr><td><span style="background:#993C1D;color:#fff;border-radius:50%;width:20px;height:20px;display:inline-flex;align-items:center;justify-content:center;font-size:.72rem;font-weight:700">1</span></td><td><strong>Lentilles corail cuites (rincées)</strong><br><span style="font-size:.75rem;color:var(--gray-text)">aliment de référence du groupe</span></td><td>46g (3 c.s.)</td><td>92g (6 c.s.)</td><td>150g</td><td>GOS (réduits au rinçage)</td><td>Les moins concentrées en GOS. Commencer par celles-ci pour maximiser les chances de succès.</td></tr>
+            <tr><td><span style="background:#993C1D;color:#fff;border-radius:50%;width:20px;height:20px;display:inline-flex;align-items:center;justify-content:center;font-size:.72rem;font-weight:700">2</span></td><td><strong>Pois chiches (conserve, rincés)</strong></td><td>42g (¼ boîte)</td><td>85g (½ boîte)</td><td>130g</td><td>GOS modérés</td><td>Plus concentrés que les lentilles. Tester séparément — la tolérance peut être différente.</td></tr>
+            <tr><td><span style="background:#993C1D;color:#fff;border-radius:50%;width:20px;height:20px;display:inline-flex;align-items:center;justify-content:center;font-size:.72rem;font-weight:700">3</span></td><td><strong>Amandes</strong></td><td>6 amandes (7g)</td><td>10 amandes (12g)</td><td>20 amandes (25g)</td><td>GOS faibles</td><td>Souvent tolérées à 10 amandes. Important à tester car collation très fréquente dans le SII.</td></tr>
+            <tr><td><span style="background:#993C1D;color:#fff;border-radius:50%;width:20px;height:20px;display:inline-flex;align-items:center;justify-content:center;font-size:.72rem;font-weight:700">4</span></td><td><strong>Haricots rouges (conserve, rincés)</strong></td><td>40g</td><td>80g</td><td>120g</td><td>GOS élevés</td><td>Les plus fermentescibles des légumineuses. Tester en dernier — souvent non tolérés.</td></tr>
+          </tbody>
+        </table>
+      </div>
+    </div>
+
+    <!-- GROUPE 7 : FRUCTANES OIGNON -->
+    <div style="margin-bottom:.5rem">
+      <div style="display:flex;align-items:center;gap:10px;margin-bottom:.5rem;padding:.5rem .7rem;background:var(--red-l);border-radius:var(--radius-sm);border-left:3px solid var(--red)">
+        <span style="font-size:1rem;font-weight:700;color:var(--red)">Groupe 7</span>
+        <span style="font-size:.9rem;font-weight:600;color:var(--dark)">FRUCTANES — OIGNON / AIL</span>
+        <span class="chip chip-red" style="margin-left:auto">⚠ Souvent le plus problématique — tester en dernier</span>
+      </div>
+      <p style="font-size:.8rem;color:var(--gray-text);margin-bottom:.5rem;padding-left:.3rem">Le groupe le plus fermentescible et le plus souvent mal toléré. Tester en dernier pour ne pas décourager le patient en début de protocole. Les fructanes de l'oignon sont différents de ceux du blé.</p>
+      <div class="tbl-wrap">
+        <table>
+          <thead><tr><th>Priorité</th><th>Aliment à tester</th><th>Jour 1</th><th>Jour 2</th><th>Jour 3</th><th>FODMAP</th><th>Note clinique</th></tr></thead>
+          <tbody>
+            <tr><td><span style="background:#A32D2D;color:#fff;border-radius:50%;width:20px;height:20px;display:inline-flex;align-items:center;justify-content:center;font-size:.72rem;font-weight:700">1</span></td><td><strong>Oignon cuit</strong><br><span style="font-size:.75rem;color:var(--gray-text)">aliment de référence du groupe</span></td><td>25g (¼ petit)</td><td>50g (½ petit)</td><td>75g (¾ petit)</td><td>Fructanes oignon</td><td>Cuit = légèrement moins concentré que cru. Commencer par l'oignon cuit.</td></tr>
+            <tr><td><span style="background:#A32D2D;color:#fff;border-radius:50%;width:20px;height:20px;display:inline-flex;align-items:center;justify-content:center;font-size:.72rem;font-weight:700">2</span></td><td><strong>Oignon cru</strong></td><td>10g</td><td>25g</td><td>40g</td><td>Fructanes oignon (plus concentré que cuit)</td><td>Plus fermentescible que cuit — doses plus faibles pour le test. Tester si patient consomme en salade.</td></tr>
+            <tr><td><span style="background:#A32D2D;color:#fff;border-radius:50%;width:20px;height:20px;display:inline-flex;align-items:center;justify-content:center;font-size:.72rem;font-weight:700">3</span></td><td><strong>Ail cuit</strong></td><td>½ gousse</td><td>1 gousse</td><td>2 gousses</td><td>Fructanes ail (très concentré)</td><td>Concentration extrême. Tester en dernier. Même ½ gousse déclenche des symptômes chez la plupart.</td></tr>
+            <tr><td><span style="background:#A32D2D;color:#fff;border-radius:50%;width:20px;height:20px;display:inline-flex;align-items:center;justify-content:center;font-size:.72rem;font-weight:700">4</span></td><td><strong>Poireau (blanc)</strong></td><td>30g</td><td>60g</td><td>100g</td><td>Fructanes modérés</td><td>Moins concentré que l'oignon. Peut être toléré en petite quantité si l'oignon ne l'est pas.</td></tr>
+          </tbody>
+        </table>
+      </div>
+    </div>
+
+    <!-- RÉCAP TIMING -->
+    <div class="alert alert-info"><i class="ti ti-clock"></i><span><strong>Durée totale estimée :</strong> 7 groupes × (3 jours de test + 3 jours de retour élim.) = ~42 jours minimum. Si plusieurs aliments par groupe testés = 8 à 12 semaines. C'est normal et attendu — ne pas précipiter.</span></div>
   </div>
 
   <!-- PHASE 3 -->
